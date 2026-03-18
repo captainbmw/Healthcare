@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Medical Profile · MediCare HMS</title>
+
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Custom clinic CSS -->
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/register.css' %}">
+</head>
+<body>
+    <div class="registration-container">
+        <!-- Progress Indicator -->
+        <div class="progress-wrapper">
+            <div class="progress-steps">
+                <div class="step completed">
+                    <div class="step-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <span class="step-label">Account Created</span>
+                </div>
+                <div class="step current">
+                    <div class="step-icon">
+                        <i class="fas fa-notes-medical"></i>
+                    </div>
+                    <span class="step-label">Medical Profile</span>
+                </div>
+            </div>
+            <div class="progress-bar-custom">
+                <div class="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- Main Form Card -->
+        <div class="medical-card">
+            <div class="card-header">
+                <h2>
+                    <i class="fas fa-stethoscope"></i>
+                    Complete Your Medical Profile
+                </h2>
+                <p>Please provide your medical information to complete registration</p>
+            </div>
+
+            <div class="card-body">
+                <form method="POST" action="">
+                    {% csrf_token %}
+
+                    <!-- Date of Birth Field -->
+                    <div class="mb-4">
+                        <label for="{{ form.date_of_birth.id_for_label }}" class="form-label">
+                            <i class="fas fa-calendar-alt me-2" style="color: var(--primary);"></i>Date of Birth
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fas fa-calendar-day"></i>
+                            </span>
+                            <input type="date" 
+                                   name="{{ form.date_of_birth.name }}"
+                                   id="{{ form.date_of_birth.id_for_label }}"
+                                   class="form-control {% if form.date_of_birth.errors %}is-invalid{% endif %}"
+                                   value="{{ form.date_of_birth.value|date:'Y-m-d'|default:'' }}"
+                                   placeholder="YYYY-MM-DD"
+                                   {% if form.date_of_birth.field.required %}required{% endif %}>
+                        </div>
+                        {% if form.date_of_birth.errors %}
+                            <div class="error-feedback">
+                                <i class="fas fa-exclamation-circle"></i>
+                                {{ form.date_of_birth.errors|striptags }}
+                            </div>
+                        {% endif %}
+                        <div class="form-text">
+                            <i class="fas fa-info-circle me-1"></i>Format: YYYY-MM-DD
+                        </div>
+                    </div>
+
+                    <!-- Blood Group Field -->
+                    <div class="mb-4">
+                        <label for="{{ form.blood_group.id_for_label }}" class="form-label">
+                            <i class="fas fa-tint me-2" style="color: var(--primary);"></i>Blood Group
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fas fa-droplet"></i>
+                            </span>
+                            <select name="{{ form.blood_group.name }}"
+                                    id="{{ form.blood_group.id_for_label }}"
+                                    class="form-select {% if form.blood_group.errors %}is-invalid{% endif %}"
+                                    {% if form.blood_group.field.required %}required{% endif %}>
+                                <option value="" {% if not form.blood_group.value %}selected{% endif %}>Select blood group</option>
+                                <option value="A+" {% if form.blood_group.value == 'A+' %}selected{% endif %}>A+</option>
+                                <option value="A-" {% if form.blood_group.value == 'A-' %}selected{% endif %}>A-</option>
+                                <option value="B+" {% if form.blood_group.value == 'B+' %}selected{% endif %}>B+</option>
+                                <option value="B-" {% if form.blood_group.value == 'B-' %}selected{% endif %}>B-</option>
+                                <option value="AB+" {% if form.blood_group.value == 'AB+' %}selected{% endif %}>AB+</option>
+                                <option value="AB-" {% if form.blood_group.value == 'AB-' %}selected{% endif %}>AB-</option>
+                                <option value="O+" {% if form.blood_group.value == 'O+' %}selected{% endif %}>O+</option>
+                                <option value="O-" {% if form.blood_group.value == 'O-' %}selected{% endif %}>O-</option>
+                            </select>
+                        </div>
+                        {% if form.blood_group.errors %}
+                            <div class="error-feedback">
+                                <i class="fas fa-exclamation-circle"></i>
+                                {{ form.blood_group.errors|striptags }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Phone Number Field -->
+                    <div class="mb-4">
+                        <label for="{{ form.phone_number.id_for_label }}" class="form-label">
+                            <i class="fas fa-phone-alt me-2" style="color: var(--primary);"></i>Phone Number
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fas fa-mobile-alt"></i>
+                            </span>
+                            <input type="tel" 
+                                   name="{{ form.phone_number.name }}"
+                                   id="{{ form.phone_number.id_for_label }}"
+                                   class="form-control {% if form.phone_number.errors %}is-invalid{% endif %}"
+                                   value="{{ form.phone_number.value|default:'' }}"
+                                   placeholder="(555) 123-4567"
+                                   {% if form.phone_number.field.required %}required{% endif %}>
+                        </div>
+                        {% if form.phone_number.errors %}
+                            <div class="error-feedback">
+                                <i class="fas fa-exclamation-circle"></i>
+                                {{ form.phone_number.errors|striptags }}
+                            </div>
+                        {% endif %}
+                        <div class="form-text">
+                            <i class="fas fa-info-circle me-1"></i>For appointment reminders and emergency contact
+                        </div>
+                    </div>
+
+                    <!-- Address Field -->
+                    <div class="mb-4">
+                        <label for="{{ form.address.id_for_label }}" class="form-label">
+                            <i class="fas fa-map-marker-alt me-2" style="color: var(--primary);"></i>Address
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fas fa-home"></i>
+                            </span>
+                            <textarea name="{{ form.address.name }}"
+                                      id="{{ form.address.id_for_label }}"
+                                      class="form-control {% if form.address.errors %}is-invalid{% endif %}"
+                                      rows="3"
+                                      placeholder="Street address, city, postal code"
+                                      {% if form.address.field.required %}required{% endif %}>{{ form.address.value|default:'' }}</textarea>
+                        </div>
+                        {% if form.address.errors %}
+                            <div class="error-feedback">
+                                <i class="fas fa-exclamation-circle"></i>
+                                {{ form.address.errors|striptags }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Save Button -->
+                    <button type="submit" class="btn-save">
+                        <i class="fas fa-check-circle"></i>
+                        Save & Complete Registration
+                    </button>
+
+                    <!-- Privacy Notice -->
+                    <div class="privacy-notice">
+                        <div class="privacy-icon">
+                            <i class="fas fa-shield-heart"></i>
+                        </div>
+                        <div class="privacy-text">
+                            <strong><i class="fas fa-lock me-2"></i>Your data is encrypted</strong>
+                            <p>All medical information is protected with AES-256 encryption and stored in compliance with HIPAA and GDPR regulations. We never share your data without explicit consent.</p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Help Link -->
+        <div class="text-center mt-4">
+            <small class="text-secondary">
+                <i class="fas fa-question-circle me-1"></i>
+                Need help? <a href="#" class="text-decoration-none" style="color: var(--primary);">Contact support</a>
+            </small>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS (optional) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

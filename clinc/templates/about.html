@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us · MediCare HMS</title>
+
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #dbeafe;
+            --secondary: #10b981;
+            --accent: #8b5cf6;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light: #f8fafc;
+            --white: #ffffff;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e6edf5 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            padding-top: 76px;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            padding: 12px 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-brand i {
+            color: var(--secondary);
+            font-size: 2rem;
+        }
+
+        .navbar-nav .nav-link {
+            font-weight: 500;
+            color: var(--dark);
+            padding: 8px 16px !important;
+            border-radius: 40px;
+            transition: all 0.2s ease;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .navbar-nav .nav-link.active {
+            color: var(--primary);
+            background: var(--primary-light);
+            font-weight: 600;
+        }
+
+        .btn-login {
+            background: transparent;
+            border: 1.5px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn-login:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .about-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #3b82f6 100%);
+            border-radius: 32px;
+            padding: 70px 50px;
+            margin: 30px 0 50px;
+            color: white;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-hero::before {
+            content: '\f4b8';
+            font-family: 'bootstrap-icons';
+            position: absolute;
+            right: 20px;
+            bottom: 20px;
+            font-size: 12rem;
+            opacity: 0.1;
+            color: white;
+        }
+
+        .about-hero h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .about-hero .lead {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin-bottom: 30px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+
+        /* ===== SECTION HEADERS ===== */
+        .section-header {
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-header h2 {
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 2.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-header h2 i {
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 12px;
+            border-radius: 16px;
+        }
+
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 4px;
+        }
+
+        .section-header.text-center::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 600px;
+        }
+
+        /* ===== MISSION & VISION CARDS ===== */
+        .mission-vision-card {
+            background: white;
+            border-radius: 28px;
+            padding: 40px 35px;
+            height: 100%;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.02);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission-vision-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+
+        .mission-vision-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .mission-vision-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-icon-large {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-light);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .card-icon-large i {
+            font-size: 3rem;
+            color: var(--primary);
+        }
+
+        .mission-vision-card h3 {
+            font-weight: 700;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .mission-vision-card p {
+            color: var(--gray);
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+        /* ===== VALUES CARDS ===== */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .value-card {
+            background: white;
+            border-radius: 24px;
+            padding: 30px 25px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.02);
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-light);
+        }
+
+        .value-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--primary-light);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .value-icon i {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .value-card h4 {
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .value-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        /* ===== TEAM CARDS ===== */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .team-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.02);
+        }
+
+        .team-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .team-image {
+            height: 280px;
+            background: linear-gradient(145deg, var(--primary-light), #e6f0ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .team-image i {
+            font-size: 6rem;
+            color: var(--primary);
+            opacity: 0.7;
+        }
+
+        .team-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .team-info {
+            padding: 25px 20px 30px;
+            text-align: center;
+        }
+
+        .team-info h4 {
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .team-info .role {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+
+        .team-info p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .team-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .team-social a {
+            width: 40px;
+            height: 40px;
+            background: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .team-social a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* ===== TECHNOLOGY STACK ===== */
+        .tech-stack {
+            background: linear-gradient(135deg, var(--dark) 0%, #2d3a4f 100%);
+            border-radius: 32px;
+            padding: 60px 50px;
+            color: white;
+            margin: 60px 0;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tech-stack::before {
+            content: '\f4b7';
+            font-family: 'bootstrap-icons';
+            position: absolute;
+            right: 20px;
+            bottom: 20px;
+            font-size: 10rem;
+            opacity: 0.1;
+            color: white;
+        }
+
+        .tech-stack h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .tech-stack h2 i {
+            color: var(--secondary);
+        }
+
+        .tech-stack p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .tech-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(4px);
+            border-radius: 60px;
+            padding: 12px 28px;
+            font-weight: 600;
+            font-size: 1rem;
+            margin: 0 10px 15px 0;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .tech-badge i {
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+
+        /* ===== CTA BANNER ===== */
+        .cta-banner {
+            background: linear-gradient(135deg, var(--secondary) 0%, #0d9488 100%);
+            border-radius: 32px;
+            padding: 60px 50px;
+            color: white;
+            margin: 60px 0;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-banner::before {
+            content: '\f4c0';
+            font-family: 'bootstrap-icons';
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            font-size: 10rem;
+            opacity: 0.1;
+            color: white;
+        }
+
+        .cta-banner h3 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .cta-banner p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .btn-cta {
+            background: white;
+            color: var(--secondary);
+            border: none;
+            border-radius: 60px;
+            padding: 16px 45px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 25px -8px rgba(0, 0, 0, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.4);
+            color: var(--primary);
+        }
+
+        .btn-cta i {
+            font-size: 1.3rem;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: white;
+            border-top: 1px solid #e2e8f0;
+            padding: 60px 0 30px;
+            margin-top: 80px;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo i {
+            color: var(--secondary);
+        }
+
+        .footer-about {
+            color: var(--gray);
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .footer-links h5 {
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-links a i {
+            font-size: 0.8rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            transition: all 0.2s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid #e2e8f0;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .about-hero h1 {
+                font-size: 2.4rem;
+            }
+            
+            .hero-stats {
+                gap: 30px;
+                justify-content: center;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+            
+            .tech-stack h2 {
+                font-size: 2rem;
+            }
+            
+            .cta-banner h3 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fixed Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'home' %}">
+                <i class="bi bi-heart-pulse-fill"></i>
+                MediCare HMS
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'home' %}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{% url 'about' %}">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#team">Team</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#technology">Technology</a>
+                    </li>
+                    <li class="nav-item ms-lg-3">
+                        {% if user.is_authenticated %}
+                            <a class="btn-login" href="{% url 'logout' %}">
+                                <i class="bi bi-box-arrow-right me-2"></i>Logout
+                            </a>
+                        {% else %}
+                            <a class="btn-login" href="{% url 'login' %}">
+                                <i class="bi bi-box-arrow-in-right me-2"></i>Login
+                            </a>
+                        {% endif %}
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="about-hero">
+            <h1>Transforming Healthcare<br>Through Innovation</h1>
+            <p class="lead">For over a decade, MediCare HMS has been bridging the gap between clinical excellence and modern technology — serving thousands of patients with dignity and precision.</p>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">14+</div>
+                    <div class="stat-label">Years of Service</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50k+</div>
+                    <div class="stat-label">Patients Treated</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">200+</div>
+                    <div class="stat-label">Medical Staff</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Satisfaction</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mission & Vision -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-6">
+                <div class="mission-vision-card">
+                    <div class="card-icon-large">
+                        <i class="bi bi-bullseye"></i>
+                    </div>
+                    <h3>Our Mission</h3>
+                    <p>To deliver accessible, equitable, and high-quality healthcare by integrating clinical expertise with intuitive technology. We believe every patient deserves a seamless experience — from registration to recovery.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="mission-vision-card">
+                    <div class="card-icon-large">
+                        <i class="bi bi-eye-fill"></i>
+                    </div>
+                    <h3>Our Vision</h3>
+                    <p>A world where healthcare knows no boundaries — where patients are empowered, clinicians are supported, and administrative friction is eliminated. We're building the future of connected care.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Core Values -->
+        <div class="section-header text-center">
+            <h2>
+                <i class="bi bi-gem"></i>
+                Our Core Values
+            </h2>
+            <p>Principles that guide every decision we make</p>
+        </div>
+
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="bi bi-heart-fill"></i>
+                </div>
+                <h4>Empathy First</h4>
+                <p>We treat every patient as family, with respect and genuine compassion.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="bi bi-shield-lock-fill"></i>
+                </div>
+                <h4>Data Integrity</h4>
+                <p>Your health data is sacred — we maintain the highest security standards.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="bi bi-flask"></i>
+                </div>
+                <h4>Evidence-Based</h4>
+                <p>All clinical decisions are grounded in the latest medical research.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+                <h4>Collaborative</h4>
+                <p>We foster teamwork between doctors, nurses, and administrative staff.</p>
+            </div>
+        </div>
+
+        <!-- Leadership Team -->
+        <div class="section-header" id="team">
+            <h2>
+                <i class="bi bi-person-badge-fill"></i>
+                Medical Leadership
+            </h2>
+            <p>Experienced professionals guiding our clinical excellence</p>
+        </div>
+
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-image">
+                    <i class="bi bi-person-circle"></i>
+                </div>
+                <div class="team-info">
+                    <h4>Dr. Sarah Chen</h4>
+                    <div class="role">Chief Medical Officer</div>
+                    <p>Board-certified cardiologist with 18+ years of clinical leadership. Former head of medicine at Stanford Health.</p>
+                    <div class="team-social">
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                        <a href="#"><i class="bi bi-envelope-fill"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-image">
+                    <i class="bi bi-person-circle"></i>
+                </div>
+                <div class="team-info">
+                    <h4>Dr. James Okonkwo</h4>
+                    <div class="role">Director of Surgery</div>
+                    <p>Renowned general surgeon, specialised in minimally invasive procedures. Trained at Johns Hopkins.</p>
+                    <div class="team-social">
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                        <a href="#"><i class="bi bi-envelope-fill"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-image">
+                    <i class="bi bi-person-circle"></i>
+                </div>
+                <div class="team-info">
+                    <h4>Dr. Maria Santos</h4>
+                    <div class="role">Head of Pediatrics</div>
+                    <p>Child health advocate with a focus on developmental pediatrics. Published in JAMA Pediatrics.</p>
+                    <div class="team-social">
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                        <a href="#"><i class="bi bi-envelope-fill"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-image">
+                    <i class="bi bi-person-circle"></i>
+                </div>
+                <div class="team-info">
+                    <h4>Dr. Robert Kim</h4>
+                    <div class="role">Chief of Radiology</div>
+                    <p>Expert in diagnostic imaging and AI-assisted early detection. Previously at Mayo Clinic.</p>
+                    <div class="team-social">
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                        <a href="#"><i class="bi bi-envelope-fill"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technology Stack -->
+        <div class="tech-stack" id="technology">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <h2>
+                        <i class="bi bi-cpu"></i>
+                        Built on Modern Standards
+                    </h2>
+                    <p>Our platform runs on cutting-edge technology ensuring rock-solid security, scalability, and compliance with healthcare regulations.</p>
+                    <div>
+                        <span class="tech-badge"><i class="bi bi-pc-display"></i> Django 6.0</span>
+                        <span class="tech-badge"><i class="bi bi-database"></i> PostgreSQL</span>
+                        <span class="tech-badge"><i class="bi bi-bootstrap-fill"></i> Bootstrap 5</span>
+                        <span class="tech-badge"><i class="bi bi-shield-check"></i> HIPAA Ready</span>
+                        <span class="tech-badge"><i class="bi bi-graph-up"></i> HL7/FHIR</span>
+                        <span class="tech-badge"><i class="bi bi-lock-fill"></i> AES-256</span>
+                    </div>
+                </div>
+                <div class="col-lg-5 text-lg-end mt-4 mt-lg-0">
+                    <i class="bi bi-shield-heart" style="font-size: 8rem; opacity: 0.3;"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Banner -->
+        <div class="cta-banner">
+            <h3>Ready to experience better healthcare?</h3>
+            <p>Join thousands of patients who trust us with their health journey.</p>
+            <a href="{% url 'register' %}" class="btn-cta">
+                <i class="bi bi-person-plus-fill"></i>
+                Register as Patient
+            </a>
+            <p class="mt-4 mb-0 small opacity-75">Already have an account? <a href="{% url 'login' %}" class="text-white fw-bold">Sign in</a></p>
+        </div>
+    </div>
+
+    <!-- Professional Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="footer-logo">
+                        <i class="bi bi-heart-pulse-fill"></i>
+                        MediCare HMS
+                    </div>
+                    <p class="footer-about">
+                        A comprehensive healthcare management system connecting patients, doctors, and facilities. Secure, efficient, and patient-centered.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                        <a href="#"><i class="bi bi-github"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <div class="footer-links">
+                        <h5>Patients</h5>
+                        <ul>
+                            <li><a href="{% url 'register' %}"><i class="bi bi-chevron-right"></i> Register</a></li>
+                            <li><a href="{% url 'patient_profile' %}"><i class="bi bi-chevron-right"></i> My Profile</a></li>
+                            <li><a href="#"><i class="bi bi-chevron-right"></i> Appointments</a></li>
+                            <li><a href="#"><i class="bi bi-chevron-right"></i> Records</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <div class="footer-links">
+                        <h5>Professionals</h5>
+                        <ul>
+                            <li><a href="{% url 'doctor' %}"><i class="bi bi-chevron-right"></i> Join as Doctor</a></li>
+                            {% if user.is_staff %}
+                            <li><a href="{% url 'patient_list' %}"><i class="bi bi-chevron-right"></i> Patient List</a></li>
+                            {% endif %}
+                            <li><a href="#"><i class="bi bi-chevron-right"></i> Schedule</a></li>
+                            <li><a href="#"><i class="bi bi-chevron-right"></i> Notes</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <div class="footer-links">
+                        <h5>Company</h5>
+                        <ul>
+                            <li><a href="{% url 'about' %}"><i class="bi bi-chevron-right"></i> About Us</a></li>
+                            <li><a href="#"><i class="bi bi-chevron-right"></i> Contact</a></li>
+                            <li><a href="#"><i class="bi bi-chevron-right"></i> Privacy</a></li>
+                            <li><a href="#"><i class="bi bi-chevron-right"></i> Terms</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-12">
+                    <div class="footer-links">
+                        <h5>Contact</h5>
+                        <ul>
+                            <li><i class="bi bi-telephone-fill text-primary me-2"></i> +1 (800) 456-7890</li>
+                            <li><i class="bi bi-envelope-fill text-primary me-2"></i> hello@medicarehms.org</li>
+                            <li><i class="bi bi-geo-alt-fill text-primary me-2"></i> 123 Medical Drive, Suite 200</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2026 MediCare HMS. All rights reserved. HIPAA Compliant · Secure Healthcare Platform · Django 6.0 · Debian</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Smooth Scroll Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Smooth scroll for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

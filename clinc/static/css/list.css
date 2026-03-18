@@ -1,0 +1,316 @@
+:root {
+            --primary-navy: #1a3b5c;
+            --primary-teal: #2c7a7a;
+            --accent-blue: #3498db;
+            --soft-gray: #f8fafc;
+            --medium-gray: #e9ecef;
+            --border-gray: #dee2e6;
+            --text-dark: #2c3e50;
+            --text-soft: #6c7a89;
+            --white: #ffffff;
+            --blood-red: #e74c3c;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .directory-container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .directory-header {
+            background: linear-gradient(105deg, var(--primary-navy) 0%, #234a6b 100%);
+            border-radius: 24px;
+            padding: 30px 35px;
+            margin-bottom: 30px;
+            color: white;
+            box-shadow: 0 15px 30px -10px rgba(26, 59, 92, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+        }
+
+        .header-text h1 {
+            font-weight: 700;
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+        }
+
+        .patient-count-badge {
+            background: rgba(255,255,255,0.2);
+            border-radius: 60px;
+            padding: 12px 28px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .patient-count-badge span {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-left: 5px;
+        }
+
+        /* Search Section */
+        .search-section {
+            background: white;
+            border-radius: 20px;
+            padding: 20px 25px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border-gray);
+        }
+
+        .search-wrapper {
+            position: relative;
+            max-width: 400px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-soft);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 20px 14px 45px;
+            border: 2px solid var(--medium-gray);
+            border-radius: 60px;
+            font-size: 1rem;
+            background: var(--soft-gray);
+        }
+
+        .search-input:focus {
+            border-color: var(--primary-teal);
+            outline: none;
+        }
+
+        /* Table Card */
+        .table-card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 15px 30px -12px rgba(0,0,0,0.1);
+            overflow: hidden;
+            border: 1px solid var(--border-gray);
+        }
+
+        .table thead th {
+            background: var(--soft-gray);
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            padding: 18px 16px;
+            border-bottom: 2px solid var(--primary-teal);
+        }
+
+        .table tbody tr:hover {
+            background: var(--soft-gray);
+        }
+
+        .table tbody td {
+            padding: 16px;
+            vertical-align: middle;
+            color: var(--text-dark);
+        }
+
+        /* Patient Name */
+        .patient-name-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .patient-avatar {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--primary-teal), #318282);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .patient-name {
+            font-weight: 600;
+            color: var(--primary-navy);
+        }
+
+        .patient-username {
+            font-size: 0.8rem;
+            color: var(--text-soft);
+            display: block;
+        }
+
+        /* Blood Group Badge - SIMPLE FIX */
+        .blood-group-badge {
+            background: #fee9e9;
+            color: var(--blood-red);
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .blood-group-badge i {
+            color: var(--blood-red);
+            font-size: 0.8rem;
+        }
+
+        /* Phone Number */
+        .phone-number {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .phone-number i {
+            color: var(--primary-teal);
+        }
+
+        /* Date Cell */
+        .date-cell {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .date-cell i {
+            color: var(--primary-teal);
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-view {
+            border: 1.5px solid var(--accent-blue);
+            color: var(--accent-blue);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        .btn-view:hover {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        .btn-contact {
+            border: 1.5px solid var(--primary-teal);
+            color: var(--primary-teal);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        .btn-contact:hover {
+            background: var(--primary-teal);
+            color: white;
+        }
+
+        /* Empty State */
+        .empty-state {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            width: 120px;
+            height: 120px;
+            background: var(--soft-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: var(--text-soft);
+            font-size: 3rem;
+            border: 3px dashed var(--medium-gray);
+        }
+
+        .btn-add-patient {
+            background: var(--primary-teal);
+            color: white;
+            border: none;
+            border-radius: 40px;
+            padding: 12px 30px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .btn-add-patient:hover {
+            background: #1e5a5a;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .directory-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header-title {
+                flex-direction: column;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn-view, .btn-contact {
+                width: 100%;
+                justify-content: center;
+            }
+        }

@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard · MediCare HMS</title>
+{% load static %}
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #dbeafe;
+            --secondary: #10b981;
+            --accent: #8b5cf6;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #0f172a;
+            --gray-dark: #334155;
+            --gray: #64748b;
+            --gray-light: #94a3b8;
+            --light: #f8fafc;
+            --white: #ffffff;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e6edf5 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            padding: 2rem 1rem;
+        }
+
+        .analytics-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header Card */
+        .header-card {
+            background: linear-gradient(135deg, var(--primary) 0%, #3b82f6 100%);
+            border-radius: 28px;
+            padding: 30px 35px;
+            margin-bottom: 30px;
+            color: white;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-title i {
+            font-size: 2.5rem;
+            color: #ffd966;
+        }
+
+        .header-title h1 {
+            font-weight: 700;
+            font-size: 2rem;
+            margin: 0;
+        }
+
+        .header-title p {
+            margin: 5px 0 0;
+            opacity: 0.9;
+        }
+
+        .btn-back {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 40px;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            backdrop-filter: blur(4px);
+        }
+
+        .btn-back:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateX(-5px);
+        }
+
+        /* Metric Cards */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .metric-card {
+            background: white;
+            border-radius: 24px;
+            padding: 25px;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.02);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .metric-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .metric-icon.blue {
+            background: #e6f0ff;
+            color: var(--primary);
+        }
+
+        .metric-icon.green {
+            background: #e0f2e9;
+            color: var(--secondary);
+        }
+
+        .metric-icon.yellow {
+            background: #fff3e0;
+            color: var(--warning);
+        }
+
+        .metric-content {
+            flex: 1;
+        }
+
+        .metric-content h3 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 5px;
+            line-height: 1.2;
+        }
+
+        .metric-content p {
+            color: var(--gray);
+            margin: 0;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        /* Progress Section */
+        .progress-section {
+            background: white;
+            border-radius: 24px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .progress-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .progress-header h5 {
+            font-weight: 700;
+            color: var(--dark);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .progress-header h5 i {
+            color: var(--primary);
+        }
+
+        .progress-percent {
+            font-weight: 700;
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 5px 15px;
+            border-radius: 40px;
+            font-size: 1.1rem;
+        }
+
+        .progress {
+            height: 12px;
+            border-radius: 30px;
+            background: var(--light);
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, rgba(255,255,255,0.1), rgba(255,255,255,0.3));
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .progress-stats span i {
+            margin-right: 5px;
+        }
+
+        .progress-stats .verified i {
+            color: var(--secondary);
+        }
+
+        .progress-stats .pending i {
+            color: var(--warning);
+        }
+
+        /* Charts Grid */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .chart-card {
+            background: white;
+            border-radius: 24px;
+            padding: 25px;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+        }
+
+        .chart-card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .chart-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .chart-header i {
+            font-size: 1.5rem;
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 10px;
+            border-radius: 12px;
+        }
+
+        .chart-header h5 {
+            font-weight: 700;
+            color: var(--dark);
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        .chart-header small {
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+        /* Additional Stats Section */
+        .stats-footer {
+            background: white;
+            border-radius: 24px;
+            padding: 25px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-stats {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .stat-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .stat-dot.verified {
+            background: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+        }
+
+        .stat-dot.pending {
+            background: var(--warning);
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+        }
+
+        .stat-info strong {
+            color: var(--dark);
+            display: block;
+            font-size: 1.1rem;
+        }
+
+        .stat-info span {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .last-updated {
+            color: var(--gray);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .last-updated i {
+            color: var(--primary);
+        }
+
+        /* Hidden Data Container */
+        #analytics-data {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .metrics-grid,
+            .charts-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .metrics-grid,
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .btn-back {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .footer-stats {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="analytics-container">
+        <!-- Header with Back Button -->
+        <div class="header-card">
+            <div class="header-title">
+                <i class="bi bi-graph-up-arrow"></i>
+                <div>
+                    <h1>Analytics Dashboard</h1>
+                    <p>Real-time insights and metrics for your healthcare network</p>
+                </div>
+            </div>
+            <a href="{% url 'clinic_dashboard' %}" class="btn-back">
+                <i class="bi bi-arrow-left"></i>
+                Back to Management
+            </a>
+        </div>
+
+        <!-- Metric Cards -->
+        <div class="metrics-grid">
+            <!-- Total Clinics Card (Blue) -->
+            <div class="metric-card">
+                <div class="metric-icon blue">
+                    <i class="bi bi-building"></i>
+                </div>
+                <div class="metric-content">
+                    <h3>{{ total_clinics|default:"0" }}</h3>
+                    <p>Total Clinics</p>
+                </div>
+            </div>
+
+            <!-- Verified Clinics Card (Green) -->
+            <div class="metric-card">
+                <div class="metric-icon green">
+                    <i class="bi bi-check-circle-fill"></i>
+                </div>
+                <div class="metric-content">
+                    <h3>{{ verified_clinics|default:"0" }}</h3>
+                    <p>Verified</p>
+                </div>
+            </div>
+
+            <!-- Pending Approval Card (Yellow) -->
+            <div class="metric-card">
+                <div class="metric-icon yellow">
+                    <i class="bi bi-clock-history"></i>
+                </div>
+                <div class="metric-content">
+                    <h3>{{ pending_clinics|default:"0" }}</h3>
+                    <p>Pending Approval</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Verification Progress Section -->
+        <div class="progress-section">
+            <div class="progress-header">
+                <h5>
+                    <i class="bi bi-shield-check"></i>
+                    Verification Progress
+                </h5>
+                <span class="progress-percent">{{ verification_percentage|default:"0" }}%</span>
+            </div>
+            
+            <!-- Bootstrap Progress Bar -->
+            <div class="progress">
+                <div class="progress-bar" role="progressbar" style="width: {{ verification_percentage|default:"0" }}%;" 
+                     aria-valuenow="{{ verification_percentage|default:"0" }}" aria-valuemin="0" aria-valuemax="100">
+                </div>
+            </div>
+            
+            <div class="progress-stats">
+                <span class="verified">
+                    <i class="bi bi-check-circle-fill"></i> {{ verified_clinics|default:"0" }} Verified
+                </span>
+                <span class="pending">
+                    <i class="bi bi-hourglass-split"></i> {{ pending_clinics|default:"0" }} Pending
+                </span>
+            </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="charts-grid">
+            <!-- Pie Chart: Verified vs Pending -->
+            <div class="chart-card">
+                <div class="chart-header">
+                    <i class="bi bi-pie-chart-fill"></i>
+                    <div>
+                        <h5>Verification Status</h5>
+                        <small>Verified vs Pending Clinics</small>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="verificationPieChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Bar Chart: Registrations by Month -->
+            <div class="chart-card">
+                <div class="chart-header">
+                    <i class="bi bi-bar-chart-fill"></i>
+                    <div>
+                        <h5>Registrations by Month</h5>
+                        <small>Last 6 months activity</small>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="monthlyRegistrationsChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Additional Stats Footer -->
+        <div class="stats-footer">
+            <div class="footer-stats">
+                <div class="stat-item">
+                    <span class="stat-dot verified"></span>
+                    <div class="stat-info">
+                        <strong>{{ verified_clinics|default:"0" }}</strong>
+                        <span>Verified Clinics</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-dot pending"></span>
+                    <div class="stat-info">
+                        <strong>{{ pending_clinics|default:"0" }}</strong>
+                        <span>Pending Approval</span>
+                    </div>
+                </div>
+            </div>
+            <div class="last-updated">
+                <i class="bi bi-arrow-repeat"></i>
+                Last updated: {% now "F j, Y, g:i a" %}
+            </div>
+        </div>
+    </div>
+
+    <!-- DATA CONTAINER: Hidden element storing all analytics data -->
+    <div id="analytics-data" 
+         data-verified="{{ verified_clinics|default:'0' }}"
+         data-pending="{{ pending_clinics|default:'0' }}"
+         data-monthly-0="{{ monthly_data.0|default:'12' }}"
+         data-monthly-1="{{ monthly_data.1|default:'18' }}"
+         data-monthly-2="{{ monthly_data.2|default:'15' }}"
+         data-monthly-3="{{ monthly_data.3|default:'22' }}"
+         data-monthly-4="{{ monthly_data.4|default:'19' }}"
+         data-monthly-5="{{ monthly_data.5|default:'25' }}">
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- analytics.js - Pure JavaScript, no Django template tags -->
+    <script src="{% static 'js/analytic.js' %}"></script>
+</body>
+</html>

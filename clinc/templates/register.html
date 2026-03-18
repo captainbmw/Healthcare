@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Registration · MediCare HMS</title>
+
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    {% load static %}
+   <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="registration-container">
+        <!-- Header -->
+        <div class="header-card">
+            <h1>
+                <i class="fas fa-notes-medical"></i>
+                Patient Registration
+            </h1>
+            <p><i class="fas fa-shield-alt me-2"></i>Secure · HIPAA Compliant · Join our healthcare community</p>
+        </div>
+
+        <!-- Error Alert - Display if forms have errors -->
+        {% if u_form.errors or p_form.errors %}
+        <div class="error-alert">
+            <i class="fas fa-exclamation-triangle"></i>
+            <div class="error-text">
+                <strong>Please correct the errors below</strong>
+                <p>Some fields require your attention before proceeding with registration.</p>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Main Registration Card -->
+        <div class="registration-card">
+            <div class="card-body">
+                <form method="POST" action="">
+                    {% csrf_token %}
+                    
+                    <!-- SECTION 1: Account Information -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <i class="fas fa-id-card"></i>
+                            <div>
+                                <h2>Account Information</h2>
+                                <p>Your login credentials and personal details</p>
+                            </div>
+                        </div>
+
+                        <!-- First Name & Last Name Row -->
+                        <div class="row-form">
+                            <!-- First Name -->
+                            <div class="col-form">
+                                <div class="form-floating-group">
+                                    <i class="fas fa-user input-icon"></i>
+                                    <input type="text" 
+                                           name="{{ u_form.first_name.name }}"
+                                           id="{{ u_form.first_name.id_for_label }}"
+                                           class="form-control {% if u_form.first_name.errors %}is-invalid{% endif %}"
+                                           placeholder="First Name"
+                                           value="{{ u_form.first_name.value|default:'' }}">
+                                    <label for="{{ u_form.first_name.id_for_label }}">First Name</label>
+                                    {% if u_form.first_name.errors %}
+                                        <div class="field-error">
+                                            <i class="fas fa-exclamation-circle"></i>
+                                            {{ u_form.first_name.errors|striptags }}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- Last Name -->
+                            <div class="col-form">
+                                <div class="form-floating-group">
+                                    <i class="fas fa-user input-icon"></i>
+                                    <input type="text" 
+                                           name="{{ u_form.last_name.name }}"
+                                           id="{{ u_form.last_name.id_for_label }}"
+                                           class="form-control {% if u_form.last_name.errors %}is-invalid{% endif %}"
+                                           placeholder="Last Name"
+                                           value="{{ u_form.last_name.value|default:'' }}">
+                                    <label for="{{ u_form.last_name.id_for_label }}">Last Name</label>
+                                    {% if u_form.last_name.errors %}
+                                        <div class="field-error">
+                                            <i class="fas fa-exclamation-circle"></i>
+                                            {{ u_form.last_name.errors|striptags }}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Username & Email Row -->
+                        <div class="row-form">
+                            <!-- Username -->
+                            <div class="col-form">
+                                <div class="form-floating-group">
+                                    <i class="fas fa-at input-icon"></i>
+                                    <input type="text" 
+                                           name="{{ u_form.username.name }}"
+                                           id="{{ u_form.username.id_for_label }}"
+                                           class="form-control {% if u_form.username.errors %}is-invalid{% endif %}"
+                                           placeholder="Username"
+                                           value="{{ u_form.username.value|default:'' }}">
+                                    <label for="{{ u_form.username.id_for_label }}">Username</label>
+                                    {% if u_form.username.errors %}
+                                        <div class="field-error">
+                                            <i class="fas fa-exclamation-circle"></i>
+                                            {{ u_form.username.errors|striptags }}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="col-form">
+                                <div class="form-floating-group">
+                                    <i class="fas fa-envelope input-icon"></i>
+                                    <input type="email" 
+                                           name="{{ u_form.email.name }}"
+                                           id="{{ u_form.email.id_for_label }}"
+                                           class="form-control {% if u_form.email.errors %}is-invalid{% endif %}"
+                                           placeholder="Email Address"
+                                           value="{{ u_form.email.value|default:'' }}">
+                                    <label for="{{ u_form.email.id_for_label }}">Email Address</label>
+                                    {% if u_form.email.errors %}
+                                        <div class="field-error">
+                                            <i class="fas fa-exclamation-circle"></i>
+                                            {{ u_form.email.errors|striptags }}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Password Row -->
+                        <div class="row-form">
+                            <!-- Password -->
+                            <div class="col-form">
+                                <div class="form-floating-group">
+                                    <i class="fas fa-lock input-icon"></i>
+                                    <input type="password" 
+                                           name="{{ u_form.password1.name }}"
+                                           id="{{ u_form.password1.id_for_label }}"
+                                           class="form-control {% if u_form.password1.errors %}is-invalid{% endif %}"
+                                           placeholder="Password">
+                                    <label for="{{ u_form.password1.id_for_label }}">Password</label>
+                                    {% if u_form.password1.errors %}
+                                        <div class="field-error">
+                                            <i class="fas fa-exclamation-circle"></i>
+                                            {{ u_form.password1.errors|striptags }}
+                                        </div>
+                                    {% endif %}
+                                    <div class="form-text">
+                                        <i class="fas fa-info-circle me-1"></i>Min. 8 characters with letters & numbers
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Confirm Password -->
+                            <div class="col-form">
+                                <div class="form-floating-group">
+                                    <i class="fas fa-lock input-icon"></i>
+                                    <input type="password" 
+                                           name="{{ u_form.password2.name }}"
+                                           id="{{ u_form.password2.id_for_label }}"
+                                           class="form-control {% if u_form.password2.errors %}is-invalid{% endif %}"
+                                           placeholder="Confirm Password">
+                                    <label for="{{ u_form.password2.id_for_label }}">Confirm Password</label>
+                                    {% if u_form.password2.errors %}
+                                        <div class="field-error">
+                                            <i class="fas fa-exclamation-circle"></i>
+                                            {{ u_form.password2.errors|striptags }}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 2: Medical Profile -->
+                    <div class="medical-section">
+                        <div class="section-title">
+                            <i class="fas fa-stethoscope"></i>
+                            <div>
+                                <h2>Medical Information</h2>
+                                <p>Your health profile details</p>
+                            </div>
+                        </div>
+
+                        <!-- Date of Birth & Blood Group Row -->
+                        <div class="row-form">
+                            <!-- Date of Birth -->
+                            <div class="col-form">
+                                <div class="form-floating-group">
+                                    <i class="fas fa-calendar-alt input-icon"></i>
+                                    <input type="date" 
+                                           name="{{ p_form.date_of_birth.name }}"
+                                           id="{{ p_form.date_of_birth.id_for_label }}"
+                                           class="form-control {% if p_form.date_of_birth.errors %}is-invalid{% endif %}"
+                                           placeholder="Date of Birth"
+                                           value="{{ p_form.date_of_birth.value|date:'Y-m-d'|default:'' }}">
+                                    <label for="{{ p_form.date_of_birth.id_for_label }}">Date of Birth</label>
+                                    {% if p_form.date_of_birth.errors %}
+                                        <div class="field-error">
+                                            <i class="fas fa-exclamation-circle"></i>
+                                            {{ p_form.date_of_birth.errors|striptags }}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- Blood Group -->
+                            <div class="col-form">
+                                <div class="form-floating-group">
+                                    <i class="fas fa-tint input-icon"></i>
+                                    <select name="{{ p_form.blood_group.name }}"
+                                            id="{{ p_form.blood_group.id_for_label }}"
+                                            class="form-select {% if p_form.blood_group.errors %}is-invalid{% endif %}">
+                                        <option value="" {% if not p_form.blood_group.value %}selected{% endif %}>Select blood group</option>
+                                        <option value="A+" {% if p_form.blood_group.value == 'A+' %}selected{% endif %}>A+</option>
+                                        <option value="A-" {% if p_form.blood_group.value == 'A-' %}selected{% endif %}>A-</option>
+                                        <option value="B+" {% if p_form.blood_group.value == 'B+' %}selected{% endif %}>B+</option>
+                                        <option value="B-" {% if p_form.blood_group.value == 'B-' %}selected{% endif %}>B-</option>
+                                        <option value="AB+" {% if p_form.blood_group.value == 'AB+' %}selected{% endif %}>AB+</option>
+                                        <option value="AB-" {% if p_form.blood_group.value == 'AB-' %}selected{% endif %}>AB-</option>
+                                        <option value="O+" {% if p_form.blood_group.value == 'O+' %}selected{% endif %}>O+</option>
+                                        <option value="O-" {% if p_form.blood_group.value == 'O-' %}selected{% endif %}>O-</option>
+                                    </select>
+                                    <label for="{{ p_form.blood_group.id_for_label }}">Blood Group</label>
+                                    {% if p_form.blood_group.errors %}
+                                        <div class="field-error">
+                                            <i class="fas fa-exclamation-circle"></i>
+                                            {{ p_form.blood_group.errors|striptags }}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div class="form-floating-group">
+                            <i class="fas fa-phone-alt input-icon"></i>
+                            <input type="tel" 
+                                   name="{{ p_form.phone_number.name }}"
+                                   id="{{ p_form.phone_number.id_for_label }}"
+                                   class="form-control {% if p_form.phone_number.errors %}is-invalid{% endif %}"
+                                   placeholder="Phone Number"
+                                   value="{{ p_form.phone_number.value|default:'' }}">
+                            <label for="{{ p_form.phone_number.id_for_label }}">Phone Number</label>
+                            {% if p_form.phone_number.errors %}
+                                <div class="field-error">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    {{ p_form.phone_number.errors|striptags }}
+                                </div>
+                            {% endif %}
+                            <div class="form-text">
+                                <i class="fas fa-info-circle me-1"></i>For appointment reminders and emergency contact
+                            </div>
+                        </div>
+
+                        <!-- Address -->
+                        <div class="form-floating-group">
+                            <i class="fas fa-map-marker-alt input-icon" style="top: 1.5rem; transform: none;"></i>
+                            <textarea name="{{ p_form.address.name }}"
+                                      id="{{ p_form.address.id_for_label }}"
+                                      class="form-control {% if p_form.address.errors %}is-invalid{% endif %}"
+                                      placeholder="Address"
+                                      rows="3">{{ p_form.address.value|default:'' }}</textarea>
+                            <label for="{{ p_form.address.id_for_label }}">Address</label>
+                            {% if p_form.address.errors %}
+                                <div class="field-error">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    {{ p_form.address.errors|striptags }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Privacy Note -->
+                    <div class="privacy-note">
+                        <i class="fas fa-shield-heart"></i>
+                        <span>Your medical information is encrypted and protected under HIPAA regulations. We never share your data without explicit consent.</span>
+                    </div>
+
+                    <!-- Register Button -->
+                    <button type="submit" class="btn-register">
+                        <i class="fas fa-user-plus"></i>
+                        Complete Registration
+                    </button>
+
+                    <!-- Login Link -->
+                    <div class="login-redirect">
+                        <p>
+                            <i class="fas fa-question-circle me-1 opacity-50"></i>
+                            Already have an account? 
+                            <a href="{% url 'login' %}">Login here</a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Floating Labels Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add placeholder to trigger floating labels
+            document.querySelectorAll('.form-control, .form-select').forEach(function(field) {
+                if (!field.hasAttribute('placeholder')) {
+                    field.setAttribute('placeholder', ' ');
+                }
+                
+                // Check initial state
+                if (field.value) {
+                    field.classList.add('filled');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

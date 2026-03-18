@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physician Registration · MediCare HMS</title>
+
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom clinic CSS -->
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/doctor.css' %}">
+
+    <style>
+        /* Quick fixes for missing input fields */
+        .form-control, .form-select {
+            display: block;
+            width: 100%;
+            height: 65px;
+            padding: 1.2rem 0.75rem 0.5rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 400;
+            line-height: 1.5;
+            color: var(--text-dark);
+            background-color: var(--white);
+            background-clip: padding-box;
+            border: 1.5px solid var(--gray-200);
+            border-radius: 16px;
+            transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+        }
+        
+        .form-select {
+            padding-right: 2.5rem;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%230a2351' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 16px 12px;
+            appearance: none;
+        }
+        
+        textarea.form-control {
+            height: auto;
+            min-height: 100px;
+            padding-top: 1.5rem;
+        }
+        
+        /* Fix for floating labels */
+        .form-floating-group {
+            position: relative;
+            margin-bottom: 22px;
+        }
+        
+        .form-floating-group label {
+            position: absolute;
+            top: 0;
+            left: 2.5rem;
+            height: 100%;
+            padding: 1rem 0 0;
+            pointer-events: none;
+            border: 1px solid transparent;
+            transform-origin: 0 0;
+            transition: opacity 0.1s ease-in-out, transform 0.1s ease-in-out;
+            color: var(--text-soft);
+            font-weight: 500;
+            font-size: 0.9rem;
+            z-index: 5;
+        }
+        
+        .form-floating-group .form-control:focus ~ label,
+        .form-floating-group .form-control:not(:placeholder-shown) ~ label,
+        .form-floating-group .form-select:focus ~ label,
+        .form-floating-group .form-select:not([value=""]):valid ~ label {
+            transform: scale(0.85) translateY(-0.5rem) translateX(-0.5rem);
+            opacity: 0.8;
+            color: var(--navy);
+            font-weight: 600;
+        }
+        
+        /* Placeholder styling */
+        .form-control::placeholder,
+        .form-select::placeholder {
+            color: transparent;
+        }
+        
+        /* Fix for left column */
+        .left-column, .right-column {
+            padding: 35px 30px;
+        }
+        
+        /* Ensure inputs are visible */
+        input, select, textarea {
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <div class="registration-wrapper">
+        <!-- Header -->
+        <div class="header-card">
+            <h1>
+                <i class="fas fa-user-md"></i>
+                Physician Registration Portal
+            </h1>
+            <p>Join our network of distinguished medical professionals. Complete your credentials to begin practicing with MediCare HMS.</p>
+        </div>
+
+        <!-- Main Registration Card -->
+        <div class="doctor-reg-card">
+            <!-- Global Error Alert -->
+            {% if u_form.errors or d_form.errors %}
+            <div class="error-alert">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div class="error-text">
+                    <strong>Please correct the following errors</strong>
+                    <p>Some fields require your attention before proceeding. Review the highlighted fields below.</p>
+                </div>
+            </div>
+            {% endif %}
+
+            <form method="POST" action="" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                <!-- Two Column Form -->
+                <div class="form-row">
+                    <!-- LEFT COLUMN: Account Credentials -->
+                    <div class="form-column left-column">
+                        <div class="column-header">
+                            <i class="fas fa-id-card"></i>
+                            <div>
+                                <h3>Account Credentials</h3>
+                                <p>Your secure login information</p>
+                            </div>
+                        </div>
+
+                        <!-- Username Field -->
+                        <div class="form-floating-group">
+                            <i class="fas fa-user input-icon"></i>
+                            <input type="text" 
+                                   name="{{ u_form.username.name }}"
+                                   id="{{ u_form.username.id_for_label }}"
+                                   class="form-control {% if u_form.username.errors %}is-invalid{% endif %}"
+                                   placeholder="Username"
+                                   value="{{ u_form.username.value|default:'' }}"
+                                   {% if u_form.username.field.required %}required{% endif %}>
+                            <label for="{{ u_form.username.id_for_label }}">Username</label>
+                            {% if u_form.username.errors %}
+                                <div class="field-error">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    {{ u_form.username.errors|striptags }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Email Field -->
+                        <div class="form-floating-group">
+                            <i class="fas fa-envelope input-icon"></i>
+                            <input type="email" 
+                                   name="{{ u_form.email.name }}"
+                                   id="{{ u_form.email.id_for_label }}"
+                                   class="form-control {% if u_form.email.errors %}is-invalid{% endif %}"
+                                   placeholder="Email Address"
+                                   value="{{ u_form.email.value|default:'' }}"
+                                   {% if u_form.email.field.required %}required{% endif %}>
+                            <label for="{{ u_form.email.id_for_label }}">Email Address</label>
+                            {% if u_form.email.errors %}
+                                <div class="field-error">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    {{ u_form.email.errors|striptags }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Password Field -->
+                        <div class="form-floating-group">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" 
+                                   name="{{ u_form.password1.name }}"
+                                   id="{{ u_form.password1.id_for_label }}"
+                                   class="form-control {% if u_form.password1.errors %}is-invalid{% endif %}"
+                                   placeholder="Password"
+                                   {% if u_form.password1.field.required %}required{% endif %}>
+                            <label for="{{ u_form.password1.id_for_label }}">Password</label>
+                            {% if u_form.password1.errors %}
+                                <div class="field-error">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    {{ u_form.password1.errors|striptags }}
+                                </div>
+                            {% endif %}
+                            <small class="form-text">
+                                <i class="fas fa-info-circle me-1"></i>Min. 8 characters with letters & numbers
+                            </small>
+                        </div>
+
+                        <!-- Confirm Password Field -->
+                        <div class="form-floating-group">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" 
+                                   name="{{ u_form.password2.name }}"
+                                   id="{{ u_form.password2.id_for_label }}"
+                                   class="form-control {% if u_form.password2.errors %}is-invalid{% endif %}"
+                                   placeholder="Confirm Password"
+                                   {% if u_form.password2.field.required %}required{% endif %}>
+                            <label for="{{ u_form.password2.id_for_label }}">Confirm Password</label>
+                            {% if u_form.password2.errors %}
+                                <div class="field-error">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    {{ u_form.password2.errors|striptags }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- RIGHT COLUMN: Professional Credentials -->
+                    <div class="form-column right-column">
+                        <div class="column-header">
+                            <i class="fas fa-briefcase-medical"></i>
+                            <div>
+                                <h3>Professional Credentials</h3>
+                                <p>Your medical practice details</p>
+                            </div>
+                        </div>
+
+                        <!-- Profile Image Upload -->
+                        <div class="profile-upload" onclick="document.getElementById('id_profile_image').click();">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Upload Professional Photo</p>
+                            <small>JPG, PNG or GIF (max. 5MB)</small>
+                            <input type="file" 
+                                   name="profile_image" 
+                                   id="id_profile_image" 
+                                   style="display: none;" 
+                                   accept="image/*">
+                        </div>
+
+                        <!-- Specialization Field -->
+                        <div class="form-floating-group">
+                            <i class="fas fa-stethoscope input-icon"></i>
+                            <input type="text" 
+                                   name="{{ d_form.specialization.name }}"
+                                   id="{{ d_form.specialization.id_for_label }}"
+                                   class="form-control {% if d_form.specialization.errors %}is-invalid{% endif %}"
+                                   placeholder="Specialization"
+                                   value="{{ d_form.specialization.value|default:'' }}"
+                                   {% if d_form.specialization.field.required %}required{% endif %}>
+                            <label for="{{ d_form.specialization.id_for_label }}">Specialization</label>
+                            {% if d_form.specialization.errors %}
+                                <div class="field-error">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    {{ d_form.specialization.errors|striptags }}
+                                </div>
+                            {% endif %}
+                            <small class="form-text">e.g., Cardiology, Pediatrics, General Surgery</small>
+                        </div>
+
+                        <!-- License Number Field -->
+                        <div class="form-floating-group">
+                            <i class="fas fa-id-card input-icon"></i>
+                            <input type="text" 
+                                   name="{{ d_form.license_number.name }}"
+                                   id="{{ d_form.license_number.id_for_label }}"
+                                   class="form-control {% if d_form.license_number.errors %}is-invalid{% endif %}"
+                                   placeholder="License Number"
+                                   value="{{ d_form.license_number.value|default:'' }}"
+                                   {% if d_form.license_number.field.required %}required{% endif %}>
+                            <label for="{{ d_form.license_number.id_for_label }}">License Number</label>
+                            {% if d_form.license_number.errors %}
+                                <div class="field-error">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    {{ d_form.license_number.errors|striptags }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Contact Number Field -->
+                        <div class="form-floating-group">
+                            <i class="fas fa-phone-alt input-icon"></i>
+                            <input type="tel" 
+                                   name="{{ d_form.contact_number.name }}"
+                                   id="{{ d_form.contact_number.id_for_label }}"
+                                   class="form-control {% if d_form.contact_number.errors %}is-invalid{% endif %}"
+                                   placeholder="Contact Number"
+                                   value="{{ d_form.contact_number.value|default:'' }}"
+                                   {% if d_form.contact_number.field.required %}required{% endif %}>
+                            <label for="{{ d_form.contact_number.id_for_label }}">Contact Number</label>
+                            {% if d_form.contact_number.errors %}
+                                <div class="field-error">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    {{ d_form.contact_number.errors|striptags }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Availability Checkbox -->
+                        <div class="availability-checkbox">
+                            <input type="checkbox" 
+                                   name="{{ d_form.available.name }}" 
+                                   id="{{ d_form.available.id_for_label }}"
+                                   {% if d_form.available.value %}checked{% endif %}>
+                            <span class="checkbox-custom"></span>
+                            <div class="checkbox-label">
+                                <strong>Available for Consultations</strong>
+                                <span>I am currently accepting new patients and appointments</span>
+                            </div>
+                        </div>
+                        {% if d_form.available.errors %}
+                            <div class="field-error ms-4">
+                                <i class="fas fa-exclamation-circle"></i>
+                                {{ d_form.available.errors|striptags }}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="submit" class="btn-register">
+                        <i class="fas fa-check-circle"></i>
+                        Complete Registration
+                    </button>
+                    
+                    <div class="login-redirect">
+                        <i class="fas fa-question-circle me-1 opacity-50"></i>
+                        Already have an account? 
+                        <a href="{% url 'login' %}">Sign in to your profile</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Footer Note -->
+        <div class="footer-note">
+            <small>
+                <i class="fas fa-shield-alt me-1"></i>
+                All information is encrypted and secured according to HIPAA standards
+            </small>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- JavaScript for enhanced functionality -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Trigger floating labels for pre-filled fields
+            document.querySelectorAll('.form-control, .form-select').forEach(function(field) {
+                // Add placeholder to trigger floating label
+                if (!field.hasAttribute('placeholder')) {
+                    field.setAttribute('placeholder', ' ');
+                }
+                
+                // Check initial state
+                if (field.value) {
+                    field.classList.add('filled');
+                }
+                
+                field.addEventListener('blur', function() {
+                    if (this.value) {
+                        this.classList.add('filled');
+                    } else {
+                        this.classList.remove('filled');
+                    }
+                });
+            });
+
+            // Profile image upload preview
+            const profileInput = document.getElementById('id_profile_image');
+            const profileUpload = document.querySelector('.profile-upload');
+            
+            if (profileInput && profileUpload) {
+                profileInput.addEventListener('change', function(e) {
+                    if (this.files && this.files[0]) {
+                        profileUpload.innerHTML = '<i class="fas fa-check-circle" style="color: #10b981;"></i>' +
+                                                  '<p>Photo selected: ' + this.files[0].name + '</p>' +
+                                                  '<small>Click to change</small>' +
+                                                  '<input type="file" name="profile_image" id="id_profile_image" style="display: none;" accept="image/*">';
+                        
+                        // Reattach event listener
+                        const newInput = document.getElementById('id_profile_image');
+                        if (newInput) {
+                            newInput.addEventListener('change', arguments.callee);
+                        }
+                    }
+                });
+            }
+
+            // Custom checkbox styling
+            document.querySelectorAll('input[type="checkbox"]').forEach(function(checkbox) {
+                checkbox.addEventListener('change', function() {
+                    const custom = this.nextElementSibling;
+                    if (custom && custom.classList.contains('checkbox-custom')) {
+                        if (this.checked) {
+                            custom.style.background = 'var(--navy)';
+                            custom.style.borderColor = 'var(--navy)';
+                        } else {
+                            custom.style.background = 'white';
+                            custom.style.borderColor = 'var(--gray-300)';
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

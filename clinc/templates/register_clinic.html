@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Clinic · MediCare HMS</title>
+
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --corporate-blue: #1e3a8a;
+            --corporate-blue-light: #dbeafe;
+            --corporate-blue-soft: #eff6ff;
+            --accent-teal: #0d9488;
+            --soft-gray: #f9fafb;
+            --medium-gray: #e5e7eb;
+            --border-gray: #d1d5db;
+            --text-dark: #1e293b;
+            --text-soft: #4b5563;
+            --white: #ffffff;
+            --error-red: #ef4444;
+            --error-bg: #fee2e2;
+            --success-green: #10b981;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f4f8 0%, #e6edf5 100%);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .registration-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Header Card */
+        .header-card {
+            background: linear-gradient(135deg, var(--corporate-blue) 0%, #2563eb 100%);
+            border-radius: 28px;
+            padding: 30px 35px;
+            margin-bottom: 30px;
+            color: white;
+            box-shadow: 0 20px 30px -10px rgba(30, 58, 138, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-card::after {
+            content: '\f0fa';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 20px;
+            bottom: 10px;
+            font-size: 7rem;
+            opacity: 0.1;
+            color: white;
+            transform: rotate(-10deg);
+        }
+
+        .header-card h1 {
+            font-weight: 700;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-card h1 i {
+            color: #ffd966;
+            font-size: 2.5rem;
+        }
+
+        .header-card p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Progress Steps */
+        .progress-steps {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            padding: 12px 25px;
+            border-radius: 60px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            border: 1px solid var(--border-gray);
+        }
+
+        .step.active {
+            background: var(--corporate-blue);
+            border-color: var(--corporate-blue);
+            color: white;
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            background: var(--corporate-blue-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--corporate-blue);
+        }
+
+        .step.active .step-number {
+            background: white;
+            color: var(--corporate-blue);
+        }
+
+        .step-text {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* Main Card */
+        .clinic-reg-card {
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            border: 1px solid rgba(30, 58, 138, 0.1);
+        }
+
+        /* Global Error Alert */
+        .error-alert {
+            background: var(--error-bg);
+            border-left: 6px solid var(--error-red);
+            border-radius: 16px;
+            padding: 18px 25px;
+            margin: 25px 30px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .error-alert i {
+            color: var(--error-red);
+            font-size: 1.8rem;
+        }
+
+        .error-alert .error-text strong {
+            color: #991b1b;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .error-alert .error-text p {
+            color: #7f1d1d;
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        /* Section Cards */
+        .section-card {
+            padding: 30px;
+            border-bottom: 1px solid var(--border-gray);
+        }
+
+        .section-card:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .section-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--corporate-blue-light);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--corporate-blue);
+            font-size: 1.5rem;
+        }
+
+        .section-title h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin: 0;
+        }
+
+        .section-title p {
+            color: var(--text-soft);
+            margin: 5px 0 0;
+            font-size: 0.9rem;
+        }
+
+        /* Form Row */
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -12px;
+        }
+
+        .form-col {
+            flex: 1 1 calc(50% - 24px);
+            margin: 0 12px;
+        }
+
+        @media (max-width: 768px) {
+            .form-col {
+                flex: 1 1 100%;
+                margin: 0 0 15px 0;
+            }
+        }
+
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-label i {
+            color: var(--corporate-blue);
+            width: 20px;
+        }
+
+        .input-group-custom {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--corporate-blue);
+            font-size: 1rem;
+            z-index: 10;
+            width: 20px;
+            text-align: center;
+        }
+
+        .form-control, .form-select, input[type="text"], 
+        input[type="email"], input[type="password"], 
+        input[type="tel"], select, textarea {
+            width: 100%;
+            padding: 14px 16px 14px 45px;
+            border: 1.5px solid var(--border-gray);
+            border-radius: 16px;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            background: var(--soft-gray);
+            font-family: 'Inter', sans-serif;
+            box-sizing: border-box;
+        }
+
+        .form-control:focus, .form-select:focus, 
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--corporate-blue);
+            box-shadow: 0 0 0 4px rgba(30, 58, 138, 0.1);
+            background: white;
+            outline: none;
+        }
+
+        .form-control.is-invalid, .is-invalid {
+            border-color: var(--error-red) !important;
+        }
+
+        /* Field Error Display */
+        .field-error-list {
+            list-style: none;
+            padding: 5px 0 0 15px;
+            margin: 0;
+        }
+
+        .field-error-list li {
+            color: var(--error-red);
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 3px;
+        }
+
+        .field-error-list li i {
+            font-size: 0.7rem;
+            color: var(--error-red);
+        }
+
+        /* Helper Text */
+        .form-text {
+            color: var(--text-soft);
+            font-size: 0.8rem;
+            margin-top: 5px;
+            padding-left: 15px;
+        }
+
+        .form-text i {
+            margin-right: 5px;
+            color: var(--accent-teal);
+        }
+
+        /* ===== IMAGE UPLOAD STYLES ===== */
+        .image-upload-section {
+            background: var(--corporate-blue-soft);
+            border-radius: 24px;
+            padding: 25px;
+            margin-top: 20px;
+            border: 2px dashed var(--corporate-blue);
+            transition: all 0.3s ease;
+        }
+
+        .image-upload-section:hover {
+            background: var(--corporate-blue-light);
+            border-color: var(--accent-teal);
+        }
+
+        .image-upload-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .image-upload-header i {
+            font-size: 2rem;
+            color: var(--corporate-blue);
+        }
+
+        .image-upload-header h4 {
+            font-weight: 700;
+            color: var(--text-dark);
+            margin: 0;
+        }
+
+        .image-upload-header p {
+            color: var(--text-soft);
+            margin: 5px 0 0;
+            font-size: 0.9rem;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .file-input-wrapper input[type="file"] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .file-input-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: white;
+            border: 2px solid var(--corporate-blue);
+            border-radius: 16px;
+            padding: 14px 20px;
+            font-weight: 600;
+            color: var(--corporate-blue);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .file-input-label:hover {
+            background: var(--corporate-blue);
+            color: white;
+        }
+
+        .file-input-label i {
+            font-size: 1.2rem;
+        }
+
+        /* Image Preview */
+        .image-preview-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .preview-box {
+            width: 200px;
+            height: 200px;
+            border-radius: 16px;
+            border: 3px solid white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--soft-gray);
+            margin-bottom: 10px;
+        }
+
+        .preview-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .preview-placeholder {
+            color: var(--text-soft);
+            font-size: 3rem;
+        }
+
+        .preview-text {
+            color: var(--text-soft);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Submit Button */
+        .form-actions {
+            padding: 30px;
+            background: var(--soft-gray);
+            border-top: 1px solid var(--border-gray);
+            text-align: center;
+        }
+
+        .btn-register {
+            background: linear-gradient(105deg, var(--corporate-blue) 0%, #2563eb 100%);
+            border: none;
+            border-radius: 60px;
+            padding: 18px 45px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: white;
+            min-width: 300px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px -5px rgba(30, 58, 138, 0.3);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+            cursor: pointer;
+        }
+
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px -5px rgba(30, 58, 138, 0.4);
+        }
+
+        .btn-register i {
+            font-size: 1.3rem;
+        }
+
+        /* Verification Footer */
+        .verification-footer {
+            background: var(--corporate-blue-light);
+            border-radius: 16px;
+            padding: 20px 25px;
+            margin: 25px 30px 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid rgba(30, 58, 138, 0.2);
+        }
+
+        .verification-footer i {
+            color: var(--corporate-blue);
+            font-size: 2rem;
+        }
+
+        .verification-footer p {
+            color: var(--text-dark);
+            margin: 0;
+            font-weight: 500;
+        }
+
+        .verification-footer small {
+            color: var(--text-soft);
+            display: block;
+            margin-top: 3px;
+        }
+
+        /* Login Link */
+        .login-redirect {
+            text-align: center;
+            margin-top: 25px;
+            color: var(--text-soft);
+        }
+
+        .login-redirect a {
+            color: var(--corporate-blue);
+            font-weight: 700;
+            text-decoration: none;
+            border-bottom: 2px solid var(--corporate-blue-light);
+            padding-bottom: 2px;
+        }
+
+        .login-redirect a:hover {
+            color: var(--accent-teal);
+            border-bottom-color: var(--accent-teal);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-card h1 {
+                font-size: 1.8rem;
+            }
+            
+            .progress-steps {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .btn-register {
+                min-width: auto;
+                width: 100%;
+                padding: 15px 25px;
+            }
+            
+            .section-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="registration-container">
+        <!-- Header -->
+        <div class="header-card">
+            <h1>
+                <i class="fas fa-building"></i>
+                Clinic Registration Portal
+            </h1>
+            <p>
+                <i class="fas fa-shield-alt"></i>
+                Join our network of trusted healthcare providers · Verified & Secure
+            </p>
+        </div>
+
+        <!-- Progress Steps -->
+        <div class="progress-steps">
+            <div class="step active">
+                <div class="step-number">1</div>
+                <div class="step-text">Manager Account</div>
+            </div>
+            <div class="step active">
+                <div class="step-number">2</div>
+                <div class="step-text">Clinic Details</div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-text">Verification</div>
+            </div>
+        </div>
+
+        <!-- Main Registration Card -->
+        <div class="clinic-reg-card">
+            <!-- Global Error Alert - Shows only when there are errors -->
+            {% if u_form.errors or c_form.errors %}
+            <div class="error-alert">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div class="error-text">
+                    <strong>Please correct the errors below</strong>
+                    <p>Some fields require your attention before proceeding with registration.</p>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Registration Form - ADDED enctype FOR FILE UPLOAD -->
+            <form method="POST" action="" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <!-- SECTION 1: MANAGER ACCOUNT -->
+                <div class="section-card">
+                    <div class="section-title">
+                        <div class="section-icon">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div>
+                            <h2>Manager Account</h2>
+                            <p>Account credentials for the clinic administrator</p>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <!-- Username -->
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="{{ u_form.username.id_for_label }}" class="form-label">
+                                    <i class="fas fa-at"></i> Username
+                                </label>
+                                <div class="input-group-custom">
+                                    <i class="fas fa-user input-icon"></i>
+                                    <input type="text" 
+                                           name="{{ u_form.username.name }}" 
+                                           id="{{ u_form.username.id_for_label }}" 
+                                           class="form-control {% if u_form.username.errors %}is-invalid{% endif %}"
+                                           value="{{ u_form.username.value|default:'' }}"
+                                           placeholder="Enter username">
+                                </div>
+                                {% if u_form.username.errors %}
+                                    <ul class="field-error-list">
+                                        {% for error in u_form.username.errors %}
+                                            <li><i class="fas fa-exclamation-circle"></i> {{ error }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="{{ u_form.email.id_for_label }}" class="form-label">
+                                    <i class="fas fa-envelope"></i> Email Address
+                                </label>
+                                <div class="input-group-custom">
+                                    <i class="fas fa-envelope input-icon"></i>
+                                    <input type="email" 
+                                           name="{{ u_form.email.name }}" 
+                                           id="{{ u_form.email.id_for_label }}" 
+                                           class="form-control {% if u_form.email.errors %}is-invalid{% endif %}"
+                                           value="{{ u_form.email.value|default:'' }}"
+                                           placeholder="admin@clinic.com">
+                                </div>
+                                {% if u_form.email.errors %}
+                                    <ul class="field-error-list">
+                                        {% for error in u_form.email.errors %}
+                                            <li><i class="fas fa-exclamation-circle"></i> {{ error }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <!-- Password -->
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="{{ u_form.password1.id_for_label }}" class="form-label">
+                                    <i class="fas fa-lock"></i> Password
+                                </label>
+                                <div class="input-group-custom">
+                                    <i class="fas fa-lock input-icon"></i>
+                                    <input type="password" 
+                                           name="{{ u_form.password1.name }}" 
+                                           id="{{ u_form.password1.id_for_label }}" 
+                                           class="form-control {% if u_form.password1.errors %}is-invalid{% endif %}"
+                                           placeholder="********">
+                                </div>
+                                {% if u_form.password1.errors %}
+                                    <ul class="field-error-list">
+                                        {% for error in u_form.password1.errors %}
+                                            <li><i class="fas fa-exclamation-circle"></i> {{ error }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                {% endif %}
+                                <div class="form-text">
+                                    <i class="fas fa-info-circle"></i>
+                                    Min. 8 characters with letters & numbers
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Confirm Password -->
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="{{ u_form.password2.id_for_label }}" class="form-label">
+                                    <i class="fas fa-lock"></i> Confirm Password
+                                </label>
+                                <div class="input-group-custom">
+                                    <i class="fas fa-lock input-icon"></i>
+                                    <input type="password" 
+                                           name="{{ u_form.password2.name }}" 
+                                           id="{{ u_form.password2.id_for_label }}" 
+                                           class="form-control {% if u_form.password2.errors %}is-invalid{% endif %}"
+                                           placeholder="********">
+                                </div>
+                                {% if u_form.password2.errors %}
+                                    <ul class="field-error-list">
+                                        {% for error in u_form.password2.errors %}
+                                            <li><i class="fas fa-exclamation-circle"></i> {{ error }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 2: CLINIC DETAILS -->
+                <div class="section-card" style="background: var(--soft-gray);">
+                    <div class="section-title">
+                        <div class="section-icon">
+                            <i class="fas fa-hospital"></i>
+                        </div>
+                        <div>
+                            <h2>Clinic Details</h2>
+                            <p>Official information about your healthcare facility</p>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <!-- Clinic Name -->
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="{{ c_form.name.id_for_label }}" class="form-label">
+                                    <i class="fas fa-building"></i> Clinic Name
+                                </label>
+                                <div class="input-group-custom">
+                                    <i class="fas fa-building input-icon"></i>
+                                    <input type="text" 
+                                           name="{{ c_form.name.name }}" 
+                                           id="{{ c_form.name.id_for_label }}" 
+                                           class="form-control {% if c_form.name.errors %}is-invalid{% endif %}"
+                                           value="{{ c_form.name.value|default:'' }}"
+                                           placeholder="e.g., City Medical Center">
+                                </div>
+                                {% if c_form.name.errors %}
+                                    <ul class="field-error-list">
+                                        {% for error in c_form.name.errors %}
+                                            <li><i class="fas fa-exclamation-circle"></i> {{ error }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Registration Number -->
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="{{ c_form.registration_number.id_for_label }}" class="form-label">
+                                    <i class="fas fa-id-card"></i> Registration Number
+                                </label>
+                                <div class="input-group-custom">
+                                    <i class="fas fa-id-card input-icon"></i>
+                                    <input type="text" 
+                                           name="{{ c_form.registration_number.name }}" 
+                                           id="{{ c_form.registration_number.id_for_label }}" 
+                                           class="form-control {% if c_form.registration_number.errors %}is-invalid{% endif %}"
+                                           value="{{ c_form.registration_number.value|default:'' }}"
+                                           placeholder="MED-AB123-2024">
+                                </div>
+                                {% if c_form.registration_number.errors %}
+                                    <ul class="field-error-list">
+                                        {% for error in c_form.registration_number.errors %}
+                                            <li><i class="fas fa-exclamation-circle"></i> {{ error }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                {% endif %}
+                                <div class="form-text">
+                                    <i class="fas fa-info-circle"></i>
+                                    Format: MED-XXXXX-YYYY (e.g., MED-AB123-2024)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <!-- Contact Email -->
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="{{ c_form.contact_email.id_for_label }}" class="form-label">
+                                    <i class="fas fa-envelope"></i> Contact Email
+                                </label>
+                                <div class="input-group-custom">
+                                    <i class="fas fa-envelope input-icon"></i>
+                                    <input type="email" 
+                                           name="{{ c_form.contact_email.name }}" 
+                                           id="{{ c_form.contact_email.id_for_label }}" 
+                                           class="form-control {% if c_form.contact_email.errors %}is-invalid{% endif %}"
+                                           value="{{ c_form.contact_email.value|default:'' }}"
+                                           placeholder="info@clinic.com">
+                                </div>
+                                {% if c_form.contact_email.errors %}
+                                    <ul class="field-error-list">
+                                        {% for error in c_form.contact_email.errors %}
+                                            <li><i class="fas fa-exclamation-circle"></i> {{ error }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                {% endif %}
+                                <div class="form-text">
+                                    <i class="fas fa-info-circle"></i>
+                                    Official clinic email address
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="{{ c_form.phone_number.id_for_label }}" class="form-label">
+                                    <i class="fas fa-phone-alt"></i> Phone Number
+                                </label>
+                                <div class="input-group-custom">
+                                    <i class="fas fa-phone-alt input-icon"></i>
+                                    <input type="tel" 
+                                           name="{{ c_form.phone_number.name }}" 
+                                           id="{{ c_form.phone_number.id_for_label }}" 
+                                           class="form-control {% if c_form.phone_number.errors %}is-invalid{% endif %}"
+                                           value="{{ c_form.phone_number.value|default:'' }}"
+                                           placeholder="(555) 123-4567">
+                                </div>
+                                {% if c_form.phone_number.errors %}
+                                    <ul class="field-error-list">
+                                        {% for error in c_form.phone_number.errors %}
+                                            <li><i class="fas fa-exclamation-circle"></i> {{ error }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Address (Full Width) -->
+                    <div class="form-group">
+                        <label for="{{ c_form.address.id_for_label }}" class="form-label">
+                            <i class="fas fa-map-marker-alt"></i> Clinic Address
+                        </label>
+                        <div class="input-group-custom">
+                            <i class="fas fa-map-marker-alt input-icon" style="top: 1.2rem; transform: none;"></i>
+                            <textarea name="{{ c_form.address.name }}" 
+                                      id="{{ c_form.address.id_for_label }}" 
+                                      class="form-control {% if c_form.address.errors %}is-invalid{% endif %}"
+                                      rows="3"
+                                      placeholder="Street address, city, postal code">{{ c_form.address.value|default:'' }}</textarea>
+                        </div>
+                        {% if c_form.address.errors %}
+                            <ul class="field-error-list">
+                                {% for error in c_form.address.errors %}
+                                    <li><i class="fas fa-exclamation-circle"></i> {{ error }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    </div>
+
+                    <!-- ===== NEW: CLINIC IMAGE UPLOAD SECTION ===== -->
+                    <div class="image-upload-section">
+                        <div class="image-upload-header">
+                            <i class="fas fa-image"></i>
+                            <div>
+                                <h4>Clinic Image</h4>
+                                <p>Upload a photo of your clinic (optional)</p>
+                            </div>
+                        </div>
+
+                        <!-- File Input with Custom Styling -->
+                        <div class="file-input-wrapper">
+                            <input type="file" 
+                                   name="{{ c_form.image.name }}" 
+                                   id="{{ c_form.image.id_for_label }}" 
+                                   accept="image/*"
+                                   onchange="previewImage(this)">
+                            <div class="file-input-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                Choose Image
+                            </div>
+                        </div>
+
+                        <!-- Image Preview -->
+                        <div class="image-preview-container" id="imagePreviewContainer">
+                            <div class="preview-box">
+                                {% if c_form.image.value %}
+                                    <img src="{{ c_form.image.value.url }}" alt="Clinic preview" id="preview">
+                                {% else %}
+                                    <i class="fas fa-hospital preview-placeholder" id="previewPlaceholder"></i>
+                                {% endif %}
+                            </div>
+                            <span class="preview-text" id="previewText">
+                                {% if c_form.image.value %}
+                                    Current image: {{ c_form.image.value.name }}
+                                {% else %}
+                                    No image selected
+                                {% endif %}
+                            </span>
+                        </div>
+
+                        <!-- Image Field Specific Error Display -->
+                        {% if c_form.image.errors %}
+                            <ul class="field-error-list" style="margin-top: 15px;">
+                                {% for error in c_form.image.errors %}
+                                    <li><i class="fas fa-exclamation-circle"></i> {{ error }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+
+                        <div class="form-text" style="margin-top: 15px;">
+                            <i class="fas fa-info-circle"></i>
+                            Allowed formats: JPG, PNG, GIF. Max size: 5MB. Default image will be used if none provided.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Verification Footer -->
+                <div class="verification-footer">
+                    <i class="fas fa-clipboard-check"></i>
+                    <div>
+                        <p>All clinic registrations are subject to verification by our medical board.</p>
+                        <small>Registration typically takes 1-2 business days to verify</small>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="submit" class="btn-register">
+                        <i class="fas fa-check-circle"></i>
+                        Register Clinic
+                    </button>
+                    
+                    <div class="login-redirect">
+                        <i class="fas fa-question-circle me-1 opacity-50"></i>
+                        Already have a clinic account? 
+                        <a href="{% url 'login' %}">Sign in here</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Footer Note -->
+        <div class="text-center mt-4">
+            <small class="text-secondary">
+                <i class="fas fa-shield-alt me-2"></i>
+                HIPAA Compliant · Secure Registration · © 2026 MediCare HMS
+            </small>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Image Preview JavaScript -->
+    <script>
+        // Image preview function
+        function previewImage(input) {
+            const previewContainer = document.getElementById('imagePreviewContainer');
+            const previewBox = previewContainer.querySelector('.preview-box');
+            const previewText = document.getElementById('previewText');
+            
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    // Create or update image preview
+                    let previewImg = document.getElementById('preview');
+                    let placeholder = document.getElementById('previewPlaceholder');
+                    
+                    if (!previewImg) {
+                        // Remove placeholder if it exists
+                        if (placeholder) {
+                            placeholder.remove();
+                        }
+                        
+                        // Create new image element
+                        previewImg = document.createElement('img');
+                        previewImg.id = 'preview';
+                        previewBox.appendChild(previewImg);
+                    }
+                    
+                    previewImg.src = e.target.result;
+                    previewImg.style.display = 'block';
+                    
+                    // Update preview text
+                    previewText.textContent = `Selected: ${input.files[0].name}`;
+                }
+                
+                reader.readAsDataURL(input.files[0]);
+            } else {
+                // No file selected, show placeholder
+                const previewImg = document.getElementById('preview');
+                if (previewImg) {
+                    previewImg.remove();
+                }
+                
+                // Check if placeholder exists
+                if (!document.getElementById('previewPlaceholder')) {
+                    const placeholder = document.createElement('i');
+                    placeholder.id = 'previewPlaceholder';
+                    placeholder.className = 'fas fa-hospital preview-placeholder';
+                    previewBox.appendChild(placeholder);
+                }
+                
+                previewText.textContent = 'No image selected';
+            }
+        }
+
+        // Add Bootstrap classes dynamically
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add form-control class to all inputs that don't have it
+            document.querySelectorAll('input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea').forEach(function(el) {
+                if (!el.classList.contains('form-control') && !el.classList.contains('form-select')) {
+                    el.classList.add('form-control');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

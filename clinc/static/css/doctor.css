@@ -1,0 +1,685 @@
+/* doctor.css - Professional styling for Doctor Registration Page */
+/* MediCare HMS - Corporate Medical Aesthetic */
+
+/* ===== CSS VARIABLES ===== */
+:root {
+    --navy: #0a2351;
+    --navy-light: #1a3a6b;
+    --navy-soft: #e8ecf5;
+    --gold-accent: #c5a572;
+    --gold-light: #f5efe3;
+    --white: #ffffff;
+    --gray-50: #f9fafc;
+    --gray-100: #f0f2f5;
+    --gray-200: #e4e7ec;
+    --gray-300: #d0d5dd;
+    --text-dark: #1e293b;
+    --text-soft: #475569;
+    --success: #10b981;
+    --error: #ef4444;
+    --error-bg: #fef2f2;
+    --warning: #ffc107;
+    --warning-bg: #fff3cd;
+    --warning-text: #856404;
+}
+
+/* ===== BASE STYLES ===== */
+body {
+    background: var(--gray-50);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 2rem 1rem;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Medical Pattern Overlay */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 L35 15 L45 15 L38 23 L42 33 L30 27 L18 33 L22 23 L15 15 L25 15 Z' fill='rgba(10,35,81,0.02)'/%3E%3Cpath d='M30 40 L35 50 L45 50 L38 58 L42 68 L30 62 L18 68 L22 58 L15 50 L25 50 Z' fill='rgba(10,35,81,0.02)'/%3E%3C/svg%3E");
+    opacity: 0.5;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ===== LAYOUT CONTAINERS ===== */
+.registration-wrapper {
+    max-width: 1300px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+}
+
+/* ===== HEADER CARD ===== */
+.header-card {
+    background: linear-gradient(135deg, var(--navy) 0%, #1e3a6b 100%);
+    border-radius: 32px 32px 32px 32px;
+    padding: 35px 40px;
+    margin-bottom: 30px;
+    color: white;
+    box-shadow: 0 20px 40px -15px rgba(10,35,81,0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.header-card::before {
+    content: '\f0fa';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    font-size: 8rem;
+    opacity: 0.05;
+    color: white;
+}
+
+.header-card h1 {
+    font-weight: 700;
+    font-size: 2.4rem;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.header-card h1 i {
+    color: var(--gold-accent);
+    font-size: 2.8rem;
+}
+
+.header-card p {
+    color: rgba(255,255,255,0.85);
+    font-size: 1.1rem;
+    margin-bottom: 0;
+    max-width: 600px;
+}
+
+/* ===== MAIN REGISTRATION CARD ===== */
+.doctor-reg-card {
+    background: white;
+    border-radius: 32px;
+    box-shadow: 0 30px 60px -20px rgba(10,35,81,0.25);
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+}
+
+/* ===== ALERT STYLES ===== */
+/* CSRF Error Alert */
+.csrf-error-alert {
+    background: var(--warning-bg);
+    border-left: 6px solid var(--warning);
+    border-radius: 16px;
+    padding: 18px 25px;
+    margin: 25px 30px 0;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.csrf-error-alert i {
+    color: var(--warning-text);
+    font-size: 1.8rem;
+}
+
+.csrf-error-alert .error-text {
+    flex: 1;
+}
+
+.csrf-error-alert .error-text strong {
+    color: var(--warning-text);
+    display: block;
+    margin-bottom: 3px;
+    font-size: 1rem;
+}
+
+/* Form Error Alert */
+.error-alert {
+    background: var(--error-bg);
+    border-left: 6px solid var(--error);
+    border-radius: 16px;
+    padding: 18px 25px;
+    margin: 25px 30px 0;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 10px rgba(239,68,68,0.05);
+}
+
+.error-alert i {
+    color: var(--error);
+    font-size: 1.8rem;
+}
+
+.error-alert .error-text {
+    flex: 1;
+}
+
+.error-alert .error-text strong {
+    color: var(--error);
+    display: block;
+    margin-bottom: 3px;
+    font-size: 1rem;
+}
+
+.error-alert .error-text p {
+    color: var(--text-soft);
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+/* CSRF Debug - Remove in production */
+.csrf-debug {
+    background: #e7f3ff;
+    border-radius: 8px;
+    padding: 8px 15px;
+    margin: 10px 30px 0;
+    font-size: 0.8rem;
+    color: #0066cc;
+    display: none; /* Hidden by default */
+}
+
+/* ===== TWO COLUMN LAYOUT ===== */
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.form-column {
+    flex: 1 1 50%;
+    padding: 35px 30px;
+}
+
+.left-column {
+    background: white;
+    border-right: 1px solid var(--gray-200);
+}
+
+.right-column {
+    background: var(--gray-50);
+}
+
+/* Column Headers */
+.column-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--gray-200);
+}
+
+.column-header i {
+    font-size: 1.8rem;
+    color: var(--navy);
+    background: var(--navy-soft);
+    padding: 12px;
+    border-radius: 16px;
+}
+
+.column-header h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0;
+}
+
+.column-header p {
+    color: var(--text-soft);
+    margin: 5px 0 0;
+    font-size: 0.9rem;
+}
+
+/* ===== FORM ELEMENTS ===== */
+/* Floating Label Groups */
+.form-floating-group {
+    position: relative;
+    margin-bottom: 22px;
+}
+
+.form-floating-group .form-control,
+.form-floating-group .form-select {
+    height: 65px;
+    padding: 1.2rem 0.75rem 0.5rem 2.5rem;
+    font-size: 1rem;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 16px;
+    background: white;
+    transition: all 0.2s ease;
+    width: 100%;
+}
+
+.form-floating-group .form-control:focus,
+.form-floating-group .form-select:focus {
+    border-color: var(--navy);
+    box-shadow: 0 0 0 4px rgba(10,35,81,0.1);
+    outline: none;
+}
+
+.form-floating-group .form-control.is-invalid,
+.form-floating-group .form-select.is-invalid {
+    border-color: var(--error);
+}
+
+.form-floating-group .form-control.is-invalid:focus,
+.form-floating-group .form-select.is-invalid:focus {
+    box-shadow: 0 0 0 4px rgba(239,68,68,0.1);
+}
+
+/* Floating Labels */
+.form-floating-group label {
+    position: absolute;
+    top: 0;
+    left: 2.5rem;
+    height: 100%;
+    padding: 1rem 0 0;
+    pointer-events: none;
+    border: 1px solid transparent;
+    transform-origin: 0 0;
+    transition: opacity 0.1s ease-in-out, transform 0.1s ease-in-out;
+    color: var(--text-soft);
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.form-floating-group .form-control:focus ~ label,
+.form-floating-group .form-control:not(:placeholder-shown) ~ label,
+.form-floating-group .form-select ~ label {
+    transform: scale(0.85) translateY(-0.5rem) translateX(-0.5rem);
+    opacity: 0.8;
+    color: var(--navy);
+    font-weight: 600;
+}
+
+/* Input Icons */
+.input-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--navy);
+    font-size: 1.1rem;
+    z-index: 10;
+    width: 20px;
+    text-align: center;
+}
+
+/* Field Error Messages */
+.field-error {
+    color: var(--error);
+    font-size: 0.8rem;
+    margin-top: 5px;
+    margin-left: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.field-error i {
+    font-size: 0.7rem;
+}
+
+/* Helper Text */
+.form-text {
+    color: var(--text-soft);
+    font-size: 0.85rem;
+    margin-top: 5px;
+    margin-left: 2.5rem;
+}
+
+.form-text i {
+    margin-right: 5px;
+}
+
+/* ===== PROFILE UPLOAD ===== */
+.profile-upload {
+    background: white;
+    border: 2px dashed var(--gray-300);
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    margin-bottom: 25px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.profile-upload:hover {
+    border-color: var(--navy);
+    background: var(--navy-soft);
+}
+
+.profile-upload i {
+    font-size: 2.5rem;
+    color: var(--navy);
+    margin-bottom: 10px;
+    opacity: 0.5;
+}
+
+.profile-upload p {
+    color: var(--navy);
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.profile-upload small {
+    color: var(--text-soft);
+    font-size: 0.8rem;
+}
+
+/* ===== CUSTOM CHECKBOX ===== */
+.availability-checkbox {
+    background: white;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin: 20px 0 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.2s ease;
+}
+
+.availability-checkbox:hover {
+    border-color: var(--navy);
+    background: var(--navy-soft);
+}
+
+.checkbox-custom {
+    width: 28px;
+    height: 28px;
+    background: white;
+    border: 2px solid var(--gray-300);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+input[type="checkbox"] {
+    width: 0;
+    height: 0;
+    opacity: 0;
+    position: absolute;
+}
+
+input[type="checkbox"]:checked + .checkbox-custom {
+    background: var(--navy);
+    border-color: var(--navy);
+}
+
+input[type="checkbox"]:checked + .checkbox-custom::after {
+    content: '\f00c';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: white;
+    font-size: 0.9rem;
+}
+
+.checkbox-label {
+    flex: 1;
+}
+
+.checkbox-label strong {
+    color: var(--navy);
+    display: block;
+    margin-bottom: 4px;
+    font-size: 1rem;
+}
+
+.checkbox-label span {
+    color: var(--text-soft);
+    font-size: 0.85rem;
+}
+
+/* ===== SUBMIT BUTTON ===== */
+.form-actions {
+    padding: 25px 30px 35px;
+    background: var(--gray-50);
+    border-top: 1px solid var(--gray-200);
+    text-align: center;
+}
+
+.btn-register {
+    background: linear-gradient(135deg, var(--navy) 0%, #1e3a6b 100%);
+    border: none;
+    border-radius: 60px;
+    padding: 18px 45px;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: white;
+    min-width: 300px;
+    transition: all 0.3s ease;
+    box-shadow: 0 15px 30px -10px var(--navy);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.btn-register::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-register:hover::before {
+    left: 100%;
+}
+
+.btn-register:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 35px -8px var(--navy);
+}
+
+.btn-register:active {
+    transform: translateY(1px);
+}
+
+.btn-register i {
+    font-size: 1.5rem;
+    color: var(--gold-accent);
+}
+
+/* ===== LOGIN REDIRECT LINK ===== */
+.login-redirect {
+    text-align: center;
+    margin-top: 25px;
+    color: var(--text-soft);
+}
+
+.login-redirect a {
+    color: var(--navy);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 2px solid var(--gold-accent);
+    padding-bottom: 2px;
+    transition: all 0.2s;
+}
+
+.login-redirect a:hover {
+    color: var(--gold-accent);
+    border-bottom-color: var(--navy);
+}
+
+/* ===== FOOTER NOTE ===== */
+.footer-note {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.footer-note small {
+    color: var(--text-soft);
+    font-size: 0.9rem;
+}
+
+.footer-note i {
+    margin-right: 5px;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 992px) {
+    .form-column {
+        flex: 1 1 100%;
+    }
+    
+    .left-column {
+        border-right: none;
+        border-bottom: 1px solid var(--gray-200);
+    }
+    
+    .header-card h1 {
+        font-size: 2rem;
+    }
+    
+    .header-card {
+        padding: 30px 25px;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 1rem 0.75rem;
+    }
+    
+    .header-card h1 {
+        font-size: 1.8rem;
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+    }
+    
+    .header-card p {
+        text-align: center;
+    }
+    
+    .column-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .form-column {
+        padding: 25px 20px;
+    }
+    
+    .form-actions {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .header-card {
+        padding: 20px 15px;
+        border-radius: 24px;
+    }
+    
+    .btn-register {
+        min-width: auto;
+        width: 100%;
+        padding: 15px 25px;
+        font-size: 1.1rem;
+    }
+    
+    .profile-upload {
+        padding: 20px;
+    }
+    
+    .profile-upload i {
+        font-size: 2rem;
+    }
+    
+    .availability-checkbox {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+    }
+    
+    .error-alert,
+    .csrf-error-alert {
+        margin: 15px 15px 0;
+        padding: 15px;
+    }
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    body {
+        background: white;
+        padding: 0.5in;
+    }
+    
+    .header-card,
+    .doctor-reg-card,
+    .form-actions,
+    .footer-note {
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+    
+    .btn-register {
+        display: none;
+    }
+    
+    body::before {
+        display: none;
+    }
+}
+
+/* ===== ACCESSIBILITY ===== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+:focus-visible {
+    outline: 3px solid var(--navy);
+    outline-offset: 2px;
+}
+
+/* ===== UTILITY CLASSES ===== */
+.text-gold {
+    color: var(--gold-accent);
+}
+
+.bg-navy-soft {
+    background: var(--navy-soft);
+}
+
+.border-navy {
+    border-color: var(--navy) !important;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+/* Hidden class for CSRF debug */
+.csrf-debug.visible {
+    display: block;
+}

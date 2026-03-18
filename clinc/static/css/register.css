@@ -1,0 +1,342 @@
+:root {
+            --primary: #1a5f7a;
+            --primary-light: #e3f0f7;
+            --primary-soft: #f0f9ff;
+            --accent: #ff8a5c;
+            --gray-soft: #f8fafc;
+            --text-dark: #1e3b4c;
+            --text-soft: #4b5e71;
+            --border-light: #e2e8f0;
+            --success-green: #10b981;
+        }
+
+        body {
+            background: linear-gradient(165deg, #f5fafd 0%, #eef5f9 100%);
+            min-height: 100vh;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 2rem 1rem;
+        }
+
+        .registration-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Progress Bar */
+        .progress-wrapper {
+            background: white;
+            border-radius: 60px;
+            padding: 24px 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(0,40,60,0.06);
+        }
+
+        .progress-steps {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .progress-steps::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--border-light);
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        .step {
+            position: relative;
+            z-index: 2;
+            background: white;
+            padding: 0 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .step-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-soft);
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .step.completed .step-icon {
+            background: var(--success-green);
+            border-color: var(--success-green);
+            color: white;
+        }
+
+        .step.current .step-icon {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+            box-shadow: 0 0 0 5px rgba(26,95,122,0.2);
+        }
+
+        .step-label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-soft);
+        }
+
+        .step.completed .step-label {
+            color: var(--success-green);
+        }
+
+        .step.current .step-label {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .progress-bar-custom {
+            height: 6px;
+            background: var(--primary-light);
+            border-radius: 6px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 50%;
+            background: linear-gradient(90deg, var(--primary), #2c8fb5);
+            border-radius: 6px;
+            animation: progressShimmer 2s ease-in-out infinite;
+            background-size: 200% 100%;
+        }
+
+        @keyframes progressShimmer {
+            0% { background-position: 100% 0; }
+            100% { background-position: -100% 0; }
+        }
+
+        /* Main Card */
+        .medical-card {
+            background: white;
+            border-radius: 36px;
+            box-shadow: 0 20px 40px -15px rgba(26,95,122,0.2);
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, white 0%, var(--primary-soft) 100%);
+            padding: 30px 35px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .card-header h2 {
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-header h2 i {
+            color: var(--accent);
+            font-size: 2rem;
+        }
+
+        .card-header p {
+            color: var(--text-soft);
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .card-body {
+            padding: 35px;
+        }
+
+        /* Form Elements */
+        .form-label {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            margin-bottom: 8px;
+        }
+
+        .input-group {
+            margin-bottom: 5px;
+        }
+
+        .input-group-text {
+            background: var(--primary-soft);
+            border: 1.5px solid var(--border-light);
+            border-right: none;
+            border-radius: 16px 0 0 16px;
+            color: var(--primary);
+            padding: 0.6rem 1.2rem;
+        }
+
+        .form-control, .form-select {
+            border: 1.5px solid var(--border-light);
+            border-radius: 16px;
+            padding: 0.6rem 1rem;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            background: white;
+        }
+
+        .input-group .form-control,
+        .input-group .form-select {
+            border-left: none;
+            border-radius: 0 16px 16px 0;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(26,95,122,0.1);
+            outline: none;
+        }
+
+        /* Error Styling */
+        .error-feedback {
+            color: #dc2626;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            margin-bottom: 5px;
+            padding-left: 15px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .error-feedback i {
+            font-size: 0.8rem;
+        }
+
+        .form-control.is-invalid,
+        .form-select.is-invalid {
+            border-color: #dc2626;
+        }
+
+        .form-control.is-invalid:focus,
+        .form-select.is-invalid:focus {
+            box-shadow: 0 0 0 4px rgba(220,38,38,0.1);
+        }
+
+        /* Helper Text */
+        .form-text {
+            color: var(--text-soft);
+            font-size: 0.85rem;
+            margin-top: 5px;
+            padding-left: 15px;
+        }
+
+        /* Submit Button */
+        .btn-save {
+            background: linear-gradient(105deg, var(--primary) 0%, #2c8fb5 100%);
+            border: none;
+            border-radius: 50px;
+            padding: 16px 32px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: white;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px -5px var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px -3px var(--primary);
+            background: linear-gradient(105deg, #0f4a62 0%, #1f7a9c 100%);
+        }
+
+        .btn-save:active {
+            transform: translateY(1px);
+        }
+
+        /* Privacy Notice */
+        .privacy-notice {
+            background: var(--primary-soft);
+            border: 1px solid rgba(26,95,122,0.2);
+            border-radius: 20px;
+            padding: 20px 25px;
+            margin-top: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .privacy-icon {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.5rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        .privacy-text {
+            flex: 1;
+        }
+
+        .privacy-text strong {
+            color: var(--primary-dark);
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+
+        .privacy-text p {
+            color: var(--text-soft);
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .privacy-text i {
+            color: var(--accent);
+            margin-right: 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 576px) {
+            .card-header {
+                padding: 25px 20px;
+            }
+            
+            .card-body {
+                padding: 25px 20px;
+            }
+            
+            .step-label {
+                font-size: 0.8rem;
+            }
+            
+            .step-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+        }

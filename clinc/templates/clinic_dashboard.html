@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Dashboard · MediCare HMS</title>
+
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --primary-teal: #2c7a7a;
+            --success-green: #10b981;
+            --warning-orange: #f59e0b;
+            --danger-red: #ef4444;
+            --soft-gray: #f8fafc;
+            --medium-gray: #e9ecef;
+            --border-gray: #dee2e6;
+            --text-dark: #1e293b;
+            --text-soft: #475569;
+            --white: #ffffff;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f4f8 0%, #e6edf5 100%);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Back to Home Arrow - Prominent Styling */
+        .back-home-container {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .back-home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 12px 28px;
+            border-radius: 50px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-gray);
+            transition: all 0.3s ease;
+        }
+
+        .back-home-btn i {
+            font-size: 1.3rem;
+            transition: transform 0.3s ease;
+        }
+
+        .back-home-btn:hover {
+            background: var(--primary-blue);
+            color: white;
+            transform: translateX(-5px);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .back-home-btn:hover i {
+            transform: translateX(-3px);
+        }
+
+        /* Header Card */
+        .header-card {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #3b82f6 100%);
+            border-radius: 28px;
+            padding: 25px 30px;
+            margin-bottom: 30px;
+            color: white;
+            box-shadow: 0 20px 30px -10px rgba(37, 99, 235, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-title i {
+            font-size: 2.5rem;
+            color: #ffd966;
+        }
+
+        .header-title h1 {
+            font-weight: 700;
+            font-size: 2rem;
+            margin: 0;
+        }
+
+        .header-title p {
+            margin: 5px 0 0;
+            opacity: 0.9;
+        }
+
+        .clinic-count {
+            background: rgba(255,255,255,0.2);
+            border-radius: 40px;
+            padding: 10px 25px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Search Bar */
+        .search-section {
+            background: white;
+            border-radius: 20px;
+            padding: 20px 25px;
+            margin-bottom: 25px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-gray);
+        }
+
+        .search-wrapper {
+            position: relative;
+            max-width: 500px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-soft);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 20px 14px 45px;
+            border: 2px solid var(--medium-gray);
+            border-radius: 60px;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+            outline: none;
+        }
+
+        /* Messages */
+        .messages-container {
+            margin-bottom: 25px;
+        }
+
+        .alert-custom {
+            border-radius: 16px;
+            padding: 16px 22px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: none;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border-left: 6px solid var(--success-green);
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 6px solid var(--danger-red);
+        }
+
+        /* Table Card */
+        .table-card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            border: 1px solid var(--border-gray);
+        }
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table thead th {
+            background: var(--soft-gray);
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            padding: 18px 16px;
+            border-bottom: 2px solid var(--primary-blue);
+        }
+
+        .table tbody tr {
+            transition: all 0.2s ease;
+        }
+
+        .table tbody tr:hover {
+            background: var(--soft-gray);
+        }
+
+        .table tbody td {
+            padding: 16px;
+            vertical-align: middle;
+            color: var(--text-dark);
+        }
+
+        /* Clinic Image Thumbnail */
+        .clinic-thumb {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 2px solid var(--border-gray);
+        }
+
+        .clinic-thumb-placeholder {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: var(--soft-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-soft);
+            border: 2px dashed var(--border-gray);
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-edit {
+            background: transparent;
+            border: 1.5px solid var(--primary-blue);
+            color: var(--primary-blue);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        .btn-edit:hover {
+            background: var(--primary-blue);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-delete {
+            background: transparent;
+            border: 1.5px solid var(--danger-red);
+            color: var(--danger-red);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        .btn-delete:hover {
+            background: var(--danger-red);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3);
+        }
+
+        /* Modal Styles */
+        .modal-content {
+            border-radius: 28px;
+            border: none;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #3b82f6 100%);
+            color: white;
+            border-radius: 28px 28px 0 0;
+            padding: 20px 25px;
+            border: none;
+        }
+
+        .modal-header h5 {
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-header .btn-close {
+            filter: brightness(0) invert(1);
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .modal-footer {
+            padding: 20px 25px;
+            border-top: 1px solid var(--border-gray);
+        }
+
+        /* Form Styles in Modal */
+        .modal .form-label {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal .form-label i {
+            color: var(--primary-blue);
+        }
+
+        .modal .form-control, .modal .form-select {
+            border: 1.5px solid var(--border-gray);
+            border-radius: 16px;
+            padding: 12px 16px;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .modal .form-control:focus, .modal .form-select:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+            outline: none;
+        }
+
+        /* Image Preview in Modal */
+        .current-image-preview {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--soft-gray);
+            border-radius: 16px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .preview-thumb {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 2px solid white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .preview-thumb-placeholder {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            background: var(--medium-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-soft);
+            font-size: 2rem;
+        }
+
+        .preview-text {
+            color: var(--text-soft);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .back-home-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .header-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .table thead {
+                display: none;
+            }
+            
+            .table tbody tr {
+                display: block;
+                margin-bottom: 15px;
+                border: 1px solid var(--border-gray);
+                border-radius: 12px;
+            }
+            
+            .table tbody td {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 12px;
+                border-bottom: 1px solid var(--medium-gray);
+            }
+            
+            .table tbody td:last-child {
+                border-bottom: none;
+            }
+            
+            .table tbody td::before {
+                content: attr(data-label);
+                font-weight: 600;
+                color: var(--text-soft);
+                width: 40%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Back to Home Arrow - Prominently Placed -->
+        <div class="back-home-container">
+            <a href="{% url 'home' %}" class="back-home-btn">
+                <i class="fas fa-arrow-left"></i>
+                <span>Back to Dashboard Home</span>
+            </a>
+        </div>
+
+        <!-- Header -->
+        <div class="header-card">
+            <div class="header-title">
+                <i class="fas fa-building"></i>
+                <div>
+                    <h1>Clinic Dashboard</h1>
+                    <p>Manage all healthcare facilities in one place</p>
+                </div>
+            </div>
+            <div class="clinic-count">
+                <i class="fas fa-hospital"></i>
+                Total Clinics: <span id="clinicCount">{{ clinics|length }}</span>
+            </div>
+        </div>
+
+        <!-- Messages -->
+        {% if messages %}
+        <div class="messages-container">
+            {% for message in messages %}
+            <div class="alert-custom alert-{% if message.tags %}{{ message.tags }}{% endif %}">
+                <i class="fas fa-{% if message.tags == 'success' %}check-circle{% else %}exclamation-circle{% endif %}"></i>
+                <div>{{ message }}</div>
+                <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Search Bar -->
+        <div class="search-section">
+            <div class="search-wrapper">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" id="searchInput" placeholder="Search clinics by name, registration number, or phone...">
+            </div>
+        </div>
+
+        <!-- Main Table Card -->
+        <div class="table-card">
+            <div class="table-responsive">
+                <table class="table" id="clinicsTable">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Clinic Name</th>
+                            <th>Reg Number</th>
+                            <th>Phone</th>
+                            <th>Address</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clinicTableBody">
+                        {% for clinic in clinics %}
+                        <tr class="clinic-row" data-clinic-id="{{ clinic.id }}">
+                            <!-- Image Column -->
+                            <td data-label="Image">
+                                {% if clinic.image %}
+                                    <img src="{{ clinic.image.url }}" alt="{{ clinic.name }}" class="clinic-thumb">
+                                {% else %}
+                                    <div class="clinic-thumb-placeholder">
+                                        <i class="fas fa-building"></i>
+                                    </div>
+                                {% endif %}
+                            </td>
+                            
+                            <!-- Name Column -->
+                            <td data-label="Clinic Name" class="fw-bold">{{ clinic.name }}</td>
+                            
+                            <!-- Registration Number Column -->
+                            <td data-label="Reg Number">{{ clinic.registration_number }}</td>
+                            
+                            <!-- Phone Column -->
+                            <td data-label="Phone">{{ clinic.phone_number }}</td>
+                            
+                            <!-- Address Column -->
+                            <td data-label="Address">{{ clinic.address|truncatechars:50 }}</td>
+                            
+                            <!-- Actions Column -->
+                            <td data-label="Actions">
+                                <div class="action-buttons">
+                                    <!-- Edit Button with data attributes -->
+                                    <button type="button" class="btn-edit" 
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#editClinicModal"
+                                            data-clinic-id="{{ clinic.id }}"
+                                            data-clinic-name="{{ clinic.name }}"
+                                            data-clinic-reg-number="{{ clinic.registration_number }}"
+                                            data-clinic-phone="{{ clinic.phone_number }}"
+                                            data-clinic-address="{{ clinic.address }}"
+                                            data-clinic-email="{{ clinic.contact_email }}"
+                                            data-clinic-image="{% if clinic.image %}{{ clinic.image.url }}{% endif %}">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                    
+                                    <!-- Delete Button -->
+                                    <button type="button" class="btn-delete" 
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#deleteClinicModal"
+                                            data-clinic-id="{{ clinic.id }}"
+                                            data-clinic-name="{{ clinic.name }}">
+                                        <i class="fas fa-trash-alt"></i> Delete
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center py-5">
+                                <i class="fas fa-building fa-3x text-muted mb-3"></i>
+                                <h5>No Clinics Found</h5>
+                                <p class="text-muted">No clinics have been registered yet.</p>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDIT CLINIC MODAL -->
+    <div class="modal fade" id="editClinicModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-edit"></i>
+                        Edit Clinic Information
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                
+                <form method="POST" action="" enctype="multipart/form-data" id="editClinicForm">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="edit">
+                    <input type="hidden" name="clinic_id" id="edit_clinic_id">
+                    
+                    <div class="modal-body">
+                        <!-- Current Image Preview -->
+                        <div class="current-image-preview" id="imagePreviewContainer">
+                            <div id="currentImageDisplay">
+                                <img src="" alt="Current clinic" class="preview-thumb" id="currentClinicImage" style="display: none;">
+                                <div class="preview-thumb-placeholder" id="imagePlaceholder">
+                                    <i class="fas fa-building"></i>
+                                </div>
+                            </div>
+                            <div class="preview-text" id="imagePreviewText">
+                                Current image shown. Upload a new one to replace.
+                            </div>
+                        </div>
+
+                        <!-- Clinic Name -->
+                        <div class="mb-3">
+                            <label class="form-label">
+                                <i class="fas fa-building"></i> Clinic Name
+                            </label>
+                            <input type="text" name="name" id="edit_name" class="form-control" required>
+                        </div>
+
+                        <!-- Registration Number -->
+                        <div class="mb-3">
+                            <label class="form-label">
+                                <i class="fas fa-id-card"></i> Registration Number
+                            </label>
+                            <input type="text" name="registration_number" id="edit_reg_number" class="form-control" required>
+                        </div>
+
+                        <!-- Contact Email -->
+                        <div class="mb-3">
+                            <label class="form-label">
+                                <i class="fas fa-envelope"></i> Contact Email
+                            </label>
+                            <input type="email" name="contact_email" id="edit_email" class="form-control">
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div class="mb-3">
+                            <label class="form-label">
+                                <i class="fas fa-phone-alt"></i> Phone Number
+                            </label>
+                            <input type="tel" name="phone_number" id="edit_phone" class="form-control" required>
+                        </div>
+
+                        <!-- Address -->
+                        <div class="mb-3">
+                            <label class="form-label">
+                                <i class="fas fa-map-marker-alt"></i> Address
+                            </label>
+                            <textarea name="address" id="edit_address" class="form-control" rows="3" required></textarea>
+                        </div>
+
+                        <!-- Image Upload -->
+                        <div class="mb-3">
+                            <label class="form-label">
+                                <i class="fas fa-image"></i> Update Clinic Image
+                            </label>
+                            <input type="file" name="image" id="edit_image" class="form-control" accept="image/*">
+                            <div class="form-text">Leave empty to keep current image.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- DELETE CONFIRMATION MODAL -->
+    <div class="modal fade" id="deleteClinicModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header" style="background: var(--danger-red);">
+                    <h5 class="modal-title">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Confirm Deletion
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                
+                <form method="POST" action="">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="delete">
+                    <input type="hidden" name="clinic_id" id="delete_clinic_id">
+                    
+                    <div class="modal-body">
+                        <p>Are you sure you want to delete <strong id="deleteClinicName"></strong>?</p>
+                        <p class="text-danger">This action cannot be undone.</p>
+                    </div>
+                    
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-trash-alt"></i> Delete Clinic
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // ============================================
+            // 1. SEARCH FILTER FUNCTIONALITY
+            // ============================================
+            const searchInput = document.getElementById('searchInput');
+            const clinicRows = document.querySelectorAll('.clinic-row');
+            const clinicCountSpan = document.getElementById('clinicCount');
+
+            function filterTable() {
+                const searchTerm = searchInput.value.toLowerCase();
+                let visibleCount = 0;
+
+                clinicRows.forEach(row => {
+                    const clinicName = row.querySelector('td[data-label="Clinic Name"]').textContent.toLowerCase();
+                    const regNumber = row.querySelector('td[data-label="Reg Number"]').textContent.toLowerCase();
+                    const phone = row.querySelector('td[data-label="Phone"]').textContent.toLowerCase();
+                    
+                    if (clinicName.includes(searchTerm) || regNumber.includes(searchTerm) || phone.includes(searchTerm)) {
+                        row.style.display = '';
+                        visibleCount++;
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+
+                clinicCountSpan.textContent = visibleCount;
+            }
+
+            searchInput.addEventListener('keyup', filterTable);
+
+            // ============================================
+            // 2. EDIT MODAL POPULATION
+            // ============================================
+            const editButtons = document.querySelectorAll('.btn-edit');
+            const editModal = document.getElementById('editClinicModal');
+            
+            if (editButtons.length > 0 && editModal) {
+                editButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        // Get clinic data from data attributes
+                        const clinicId = this.dataset.clinicId;
+                        const clinicName = this.dataset.clinicName;
+                        const regNumber = this.dataset.clinicRegNumber;
+                        const phone = this.dataset.clinicPhone;
+                        const address = this.dataset.clinicAddress;
+                        const email = this.dataset.clinicEmail;
+                        const clinicImage = this.dataset.clinicImage;
+                        
+                        // Populate form fields
+                        document.getElementById('edit_clinic_id').value = clinicId;
+                        document.getElementById('edit_name').value = clinicName;
+                        document.getElementById('edit_reg_number').value = regNumber;
+                        document.getElementById('edit_phone').value = phone;
+                        document.getElementById('edit_address').value = address;
+                        document.getElementById('edit_email').value = email || '';
+                        
+                        // Handle image preview
+                        const currentImage = document.getElementById('currentClinicImage');
+                        const imagePlaceholder = document.getElementById('imagePlaceholder');
+                        
+                        if (clinicImage && clinicImage !== 'None' && clinicImage !== '') {
+                            currentImage.src = clinicImage;
+                            currentImage.style.display = 'block';
+                            imagePlaceholder.style.display = 'none';
+                        } else {
+                            currentImage.style.display = 'none';
+                            imagePlaceholder.style.display = 'flex';
+                        }
+                    });
+                });
+            }
+
+            // ============================================
+            // 3. DELETE MODAL POPULATION
+            // ============================================
+            const deleteButtons = document.querySelectorAll('.btn-delete');
+            const deleteModal = document.getElementById('deleteClinicModal');
+            
+            if (deleteButtons.length > 0 && deleteModal) {
+                deleteButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        const clinicId = this.dataset.clinicId;
+                        const clinicName = this.dataset.clinicName;
+                        
+                        document.getElementById('delete_clinic_id').value = clinicId;
+                        document.getElementById('deleteClinicName').textContent = clinicName;
+                    });
+                });
+            }
+
+            // ============================================
+            // 4. AUTO-DISMISS MESSAGES
+            // ============================================
+            const alerts = document.querySelectorAll('.alert-custom');
+            if (alerts.length > 0) {
+                setTimeout(function() {
+                    alerts.forEach(alert => {
+                        const bsAlert = new bootstrap.Alert(alert);
+                        bsAlert.close();
+                    });
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>

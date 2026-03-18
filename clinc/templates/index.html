@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unified Health Portal · MediCare HMS</title>
+
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #dbeafe;
+            --secondary: #10b981;
+            --accent: #8b5cf6;
+            --dark: #0f172a;
+            --gray-dark: #334155;
+            --gray: #64748b;
+            --gray-light: #94a3b8;
+            --light: #f8fafc;
+            --white: #ffffff;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--light);
+            min-height: 100vh;
+            color: var(--dark);
+            padding-top: 80px;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background: transparent;
+            padding: 16px 0;
+            transition: all 0.3s ease;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-md);
+            padding: 12px 0;
+        }
+
+        .navbar.scrolled .navbar-brand {
+            color: var(--primary);
+        }
+
+        .navbar.scrolled .nav-link {
+            color: var(--gray-dark);
+        }
+
+        .navbar.scrolled .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-brand i {
+            color: var(--secondary);
+            font-size: 2rem;
+        }
+
+        .navbar-nav .nav-link {
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+            padding: 8px 20px !important;
+            border-radius: 40px;
+            transition: all 0.2s ease;
+            font-size: 1rem;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .navbar.scrolled .navbar-nav .nav-link {
+            color: var(--gray-dark);
+        }
+
+        .navbar.scrolled .navbar-nav .nav-link:hover {
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .btn-nav {
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            margin-left: 10px;
+        }
+
+        .btn-login {
+            background: transparent;
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+
+        .btn-login:hover {
+            background: white;
+            color: var(--primary);
+            border-color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-register {
+            background: var(--secondary);
+            border: 1.5px solid var(--secondary);
+            color: white;
+        }
+
+        .btn-register:hover {
+            background: #0d9488;
+            border-color: #0d9488;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .navbar.scrolled .btn-login {
+            border-color: var(--gray);
+            color: var(--gray-dark);
+        }
+
+        .navbar.scrolled .btn-login:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        /* ===== LOGOUT FORM STYLING ===== */
+        .logout-form {
+            display: inline-block;
+            margin: 0;
+            padding: 0;
+        }
+
+        .logout-btn {
+            background: var(--secondary);
+            border: 1.5px solid var(--secondary);
+            color: white;
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            margin-left: 10px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logout-btn:hover {
+            background: #0d9488;
+            border-color: #0d9488;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .navbar.scrolled .logout-btn {
+            background: var(--secondary);
+            border-color: var(--secondary);
+            color: white;
+        }
+
+        .navbar.scrolled .logout-btn:hover {
+            background: #0d9488;
+            border-color: #0d9488;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero-section {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #2563eb 100%);
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: -80px;
+            padding: 120px 0 100px;
+        }
+
+        .hero-section::before {
+            content: '\f4b8';
+            font-family: 'bootstrap-icons';
+            position: absolute;
+            right: -50px;
+            top: -50px;
+            font-size: 25rem;
+            opacity: 0.05;
+            color: white;
+            transform: rotate(15deg);
+        }
+
+        .hero-section::after {
+            content: '\f4b7';
+            font-family: 'bootstrap-icons';
+            position: absolute;
+            left: -50px;
+            bottom: -50px;
+            font-size: 20rem;
+            opacity: 0.05;
+            color: white;
+            transform: rotate(-15deg);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(4px);
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .hero-section h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-section .lead {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin-bottom: 35px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-hero-primary {
+            background: white;
+            color: var(--primary);
+            border: none;
+            border-radius: 50px;
+            padding: 16px 40px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 25px -8px rgba(0, 0, 0, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-hero-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.4);
+            color: var(--primary-dark);
+        }
+
+        .btn-hero-secondary {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            border-radius: 50px;
+            padding: 16px 40px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-hero-secondary:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 50px;
+            margin-top: 60px;
+        }
+
+        .hero-stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hero-stat .number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .hero-stat .label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        /* ===== SECTION HEADERS ===== */
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .section-header h2 i {
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 15px;
+            border-radius: 20px;
+        }
+
+        .section-header p {
+            color: var(--gray);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ===== SERVICE CARDS ===== */
+        .service-card {
+            background: white;
+            border-radius: 28px;
+            padding: 35px 25px;
+            height: 100%;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(0, 0, 0, 0.02);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary-light);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-icon {
+            width: 90px;
+            height: 90px;
+            background: var(--primary-light);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .card-icon {
+            background: var(--primary);
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .card-icon i {
+            font-size: 3rem;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .card-icon i {
+            color: white;
+        }
+
+        .service-card h3 {
+            font-weight: 700;
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .service-card p {
+            color: var(--gray);
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            background: var(--primary-light);
+            transition: all 0.3s ease;
+        }
+
+        .card-link i {
+            transition: transform 0.3s ease;
+        }
+
+        .card-link:hover {
+            background: var(--primary);
+            color: white;
+            gap: 15px;
+        }
+
+        .card-link:hover i {
+            transform: translateX(5px);
+            color: white;
+        }
+
+        .staff-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* ===== FEATURES SECTION ===== */
+        .features-section {
+            background: var(--light);
+            padding: 80px 0;
+            margin-top: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--primary-light);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--primary);
+            font-size: 2rem;
+        }
+
+        .feature-item h4 {
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .feature-item p {
+            color: var(--gray);
+            margin-bottom: 0;
+        }
+
+        /* ===== CTA BANNER ===== */
+        .cta-banner {
+            background: linear-gradient(135deg, var(--primary) 0%, #3b82f6 100%);
+            border-radius: 32px;
+            padding: 60px 50px;
+            color: white;
+            margin: 80px 0;
+            text-align: center;
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-banner::before {
+            content: '\f4c0';
+            font-family: 'bootstrap-icons';
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            font-size: 10rem;
+            opacity: 0.1;
+            color: white;
+        }
+
+        .cta-banner h3 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .cta-banner p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .btn-cta {
+            background: white;
+            color: var(--primary);
+            border: none;
+            border-radius: 60px;
+            padding: 16px 45px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 25px -8px rgba(0, 0, 0, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.4);
+            color: var(--primary-dark);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: white;
+            border-top: 1px solid #e2e8f0;
+            padding: 60px 0 30px;
+            margin-top: 80px;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo i {
+            color: var(--secondary);
+        }
+
+        .footer-about {
+            color: var(--gray);
+            margin-bottom: 25px;
+            line-height: 1.7;
+            max-width: 300px;
+        }
+
+        .footer-links h5 {
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-links a i {
+            font-size: 0.8rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid #e2e8f0;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .hero-section h1 {
+                font-size: 3rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2.4rem;
+            }
+            
+            .hero-stats {
+                flex-wrap: wrap;
+                gap: 25px;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-banner h3 {
+                font-size: 2rem;
+            }
+            
+            .navbar-brand span {
+                display: none;
+            }
+            
+            .logout-btn {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sticky Navbar with Scroll Effect -->
+    <nav class="navbar navbar-expand-lg" id="mainNavbar">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'home' %}">
+                <i class="bi bi-heart-pulse-fill"></i>
+                <span>Unified Health Portal</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'about' %}">About</a>
+                    </li>
+                    <li class="nav-item">
+                        {% if user.is_authenticated %}
+                            <a class="btn-nav btn-login" href="{% url 'dashboard' %}">
+                                <i class="bi bi-speedometer2 me-2"></i>Dashboard
+                            </a>
+                            <!-- FIXED: Logout as form instead of link -->
+                            <form method="post" action="{% url 'logout' %}" class="logout-form">
+                                {% csrf_token %}
+                                <button type="submit" class="logout-btn">
+                                    <i class="bi bi-box-arrow-right"></i>
+                                    Logout
+                                </button>
+                            </form>
+                        {% else %}
+                            <a class="btn-nav btn-login" href="{% url 'login' %}">
+                                <i class="bi bi-box-arrow-in-right me-2"></i>Login
+                            </a>
+                            <a class="btn-nav btn-register" href="{% url 'register' %}">
+                                <i class="bi bi-person-plus me-2"></i>Register
+                            </a>
+                        {% endif %}
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container hero-content">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <span class="hero-badge">
+                        <i class="bi bi-shield-check me-2"></i>HIPAA Compliant · Secure Healthcare Platform
+                    </span>
+                    <h1>Unified Health Portal</h1>
+                    <p class="lead">Connecting patients, medical professionals, and healthcare facilities in one secure, integrated ecosystem.</p>
+                    <div class="hero-buttons">
+                        <a href="{% url 'register' %}" class="btn-hero-primary">
+                            <i class="bi bi-rocket-takeoff-fill"></i>
+                            Get Started
+                        </a>
+                        <a href="{% url 'about' %}" class="btn-hero-secondary">
+                            <i class="bi bi-info-circle-fill"></i>
+                            About Us
+                        </a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <span class="number">50k+</span>
+                            <span class="label">Patients</span>
+                        </div>
+                        <div class="hero-stat">
+                            <span class="number">200+</span>
+                            <span class="label">Doctors</span>
+                        </div>
+                        <div class="hero-stat">
+                            <span class="number">150+</span>
+                            <span class="label">Clinics</span>
+                        </div>
+                        <div class="hero-stat">
+                            <span class="number">98%</span>
+                            <span class="label">Satisfaction</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Cards Section -->
+    <div class="container" id="services">
+        <div class="section-header">
+            <h2>
+                <i class="bi bi-grid-3x3-gap-fill"></i>
+                Our Services
+            </h2>
+            <p>Comprehensive healthcare solutions for every stakeholder</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Patient Card -->
+            <div class="col-lg-3 col-md-6">
+                <div class="service-card">
+                    <div class="card-icon">
+                        <i class="bi bi-person-heart"></i>
+                    </div>
+                    <h3>Patient Portal</h3>
+                    <p>Access your medical records, book appointments, and communicate with your healthcare providers securely.</p>
+                    <a href="{% url 'patient' %}" class="card-link">
+                        Enter Portal <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Doctor Card -->
+            <div class="col-lg-3 col-md-6">
+                <div class="service-card">
+                    <div class="card-icon">
+                        <i class="bi bi-stethoscope"></i>
+                    </div>
+                    <h3>Medical Staff</h3>
+                    <p>Manage your schedule, access patient records, and collaborate with colleagues in real-time.</p>
+                    <a href="{% url 'doctor' %}" class="card-link">
+                        Staff Portal <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Clinic Card -->
+            <div class="col-lg-3 col-md-6">
+                <div class="service-card">
+                    <div class="card-icon">
+                        <i class="bi bi-hospital"></i>
+                    </div>
+                    <h3>Facility Registration</h3>
+                    <p>Register your healthcare facility and manage clinic operations, staff, and patient flow efficiently.</p>
+                    <a href="{% url 'register_clinic' %}" class="card-link">
+                        Register Clinic <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Staff Dashboard Card (Conditional) -->
+            <div class="col-lg-3 col-md-6">
+                {% if user.is_staff %}
+                <div class="service-card">
+                    <span class="staff-badge">
+                        <i class="bi bi-shield-lock-fill"></i> Staff Only
+                    </span>
+                    <div class="card-icon">
+                        <i class="bi bi-shield-lock"></i>
+                    </div>
+                    <h3>Staff Dashboard</h3>
+                    <p>Administrative access to manage clinics, users, and system configurations with full oversight.</p>
+                    <a href="{% url 'clinic_dashboard' %}" class="card-link">
+                        Go to Dashboard <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+                {% else %}
+                <div class="service-card" style="opacity: 0.6;">
+                    <div class="card-icon" style="background: #e2e8f0;">
+                        <i class="bi bi-shield-lock" style="color: #94a3b8;"></i>
+                    </div>
+                    <h3>Staff Dashboard</h3>
+                    <p>Staff-only area. Please log in with appropriate credentials to access administrative features.</p>
+                    <span class="text-muted small">Restricted Access</span>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>
+                    <i class="bi bi-star-fill"></i>
+                    Platform Features
+                </h2>
+                <p>Why healthcare providers choose our unified portal</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+                    <h4>HIPAA Compliant</h4>
+                    <p>Enterprise-grade security with end-to-end encryption and audit logging.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="bi bi-cloud-arrow-up"></i>
+                    </div>
+                    <h4>Cloud-Based</h4>
+                    <p>Access your data anywhere, anytime with secure cloud infrastructure.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="bi bi-people"></i>
+                    </div>
+                    <h4>Multi-User Support</h4>
+                    <p>Separate portals for patients, doctors, and administrators.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="bi bi-calendar-check"></i>
+                    </div>
+                    <h4>Appointment Management</h4>
+                    <p>Streamlined scheduling with automated reminders.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="bi bi-file-medical"></i>
+                    </div>
+                    <h4>EHR Integration</h4>
+                    <p>Seamless integration with electronic health records.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="bi bi-graph-up"></i>
+                    </div>
+                    <h4>Analytics Dashboard</h4>
+                    <p>Real-time insights and reporting for informed decisions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <div class="container">
+        <div class="cta-banner">
+            <h3>Ready to transform your healthcare experience?</h3>
+            <p>Join thousands of satisfied patients and healthcare providers on our platform.</p>
+            <a href="{% url 'register' %}" class="btn-cta">
+                <i class="bi bi-person-plus-fill"></i>
+                Create Your Account
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="footer-logo">
+                        <i class="bi bi-heart-pulse-fill"></i>
+                        Unified Health Portal
+                    </div>
+                    <p class="footer-about">
+                        A comprehensive healthcare management system connecting patients, doctors, and facilities. Secure, efficient, and patient-centered.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                        <a href="#"><i class="bi bi-github"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <div class="footer-links">
+                        <h5>Patients</h5>
+                        <ul>
+                            <li><a href="{% url 'register' %}"><i class="bi bi-chevron-right"></i> Register</a></li>
+                            <li><a href="{% url 'my_profile' %}"><i class="bi bi-chevron-right"></i> My Profile</a></li>
+                            <li><a href="#"><i class="bi bi-chevron-right"></i> Appointments</a></li>
+                            <li><a href="#"><i class="bi bi-chevron-right"></i> Records</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <div class="footer-links">
+                        <h5>Professionals</h5>
+                        <ul>
+                            <li><a href="{% url 'doctor' %}"><i class="bi bi-chevron-right"></i> Join as Doctor</a></li>
+                            <li><a href="#"><i class="bi bi-chevron-right"></i> Schedule</a></li>
+                            <li><a href="#"><i class="bi bi-chevron-right"></i> Patients</a></li>
+                            <li><a href="#"><i class="bi bi-chevron-right"></i> Notes</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <div class="footer-links">
+                        <h5>Facilities</h5>
+                        <ul>
+                            <li><a href="{% url 'register_clinic' %}"><i class="bi bi-chevron-right"></i> Register Clinic</a></li>
+                            {% if user.is_staff %}
+                            <li><a href="{% url 'clinic_dashboard' %}"><i class="bi bi-chevron-right"></i> Dashboard</a></li>
+                            {% endif %}
+                            <li><a href="#"><i class="bi bi-chevron-right"></i> Management</a></li>
+                            <li><a href="{% url 'clinic_analytics'%}"><i class="bi bi-chevron-right"></i> Analytics</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-12">
+                    <div class="footer-links">
+                        <h5>Company</h5>
+                        <ul>
+                            <li><a href="{% url 'about' %}"><i class="bi bi-chevron-right"></i> About Us</a></li>
+                            <li><a href="#"><i class="bi bi-chevron-right"></i> Contact</a></li>
+                            <li><a href="#"><i class="bi bi-chevron-right"></i> Privacy</a></li>
+                            <li><a href="#"><i class="bi bi-chevron-right"></i> Terms</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2026 Unified Health Portal. All rights reserved. HIPAA Compliant · Secure Healthcare Platform · Django 6.0 · Debian</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Navbar Scroll Effect -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navbar = document.getElementById('mainNavbar');
+            
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

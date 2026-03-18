@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Settings · MediCare HMS</title>
+
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --primary-teal: #2c7a7a;
+            --success-green: #10b981;
+            --warning-orange: #f59e0b;
+            --danger-red: #ef4444;
+            --soft-gray: #f8fafc;
+            --medium-gray: #e9ecef;
+            --border-gray: #dee2e6;
+            --text-dark: #1e293b;
+            --text-soft: #475569;
+            --white: #ffffff;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            --hover-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background: var(--soft-gray);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: linear-gradient(185deg, #1a3b5c 0%, #1e4a6a 100%);
+            min-height: 100vh;
+            color: white;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-header {
+            padding: 30px 25px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 20px;
+        }
+
+        .sidebar-header .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .sidebar-header .logo i {
+            color: #4f9cf7;
+            font-size: 2rem;
+        }
+
+        .sidebar-header p {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.85rem;
+            margin-top: 8px;
+        }
+
+        .nav-menu {
+            list-style: none;
+            padding: 0 15px;
+        }
+
+        .nav-item {
+            margin-bottom: 5px;
+        }
+
+        .nav-link-custom {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        .nav-link-custom i {
+            width: 24px;
+            font-size: 1.2rem;
+        }
+
+        .nav-link-custom:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .nav-link-custom.active {
+            background: var(--primary-blue);
+            color: white;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            padding: 20px 30px;
+            transition: all 0.3s ease;
+        }
+
+        /* Top Navbar */
+        .top-navbar {
+            background: white;
+            border-radius: 20px;
+            padding: 15px 25px;
+            margin-bottom: 30px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .page-title h4 {
+            font-weight: 700;
+            color: var(--text-dark);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .page-title h4 i {
+            color: var(--primary-blue);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 16px;
+            background: var(--soft-gray);
+            border-radius: 40px;
+            border: 1px solid var(--medium-gray);
+        }
+
+        .user-badge i {
+            color: var(--primary-blue);
+        }
+
+        .btn-logout {
+            background: transparent;
+            border: 1.5px solid var(--danger-red);
+            color: var(--danger-red);
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-logout:hover {
+            background: var(--danger-red);
+            color: white;
+        }
+
+        /* Settings Cards */
+        .settings-card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-gray);
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .card-header-settings {
+            background: linear-gradient(105deg, var(--soft-gray) 0%, white 100%);
+            padding: 20px 25px;
+            border-bottom: 2px solid var(--border-gray);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .card-header-settings i {
+            font-size: 1.8rem;
+            color: var(--primary-blue);
+            background: white;
+            padding: 12px;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .card-header-settings h5 {
+            font-weight: 700;
+            color: var(--text-dark);
+            margin: 0;
+            font-size: 1.3rem;
+        }
+
+        .card-header-settings p {
+            color: var(--text-soft);
+            margin: 5px 0 0;
+            font-size: 0.9rem;
+        }
+
+        .card-body-settings {
+            padding: 25px;
+        }
+
+        /* Incomplete Profile Alert */
+        .alert-incomplete {
+            background: #fff3cd;
+            border-left: 6px solid var(--warning-orange);
+            border-radius: 16px;
+            padding: 20px 25px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .alert-incomplete i {
+            color: var(--warning-orange);
+            font-size: 2rem;
+        }
+
+        .alert-incomplete strong {
+            color: #856404;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .alert-incomplete p {
+            color: #856404;
+            margin: 0;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-label i {
+            color: var(--primary-blue);
+            width: 20px;
+        }
+
+        .form-control, .form-select {
+            border: 1.5px solid var(--border-gray);
+            border-radius: 16px;
+            padding: 12px 16px;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            background: white;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+            outline: none;
+        }
+
+        .form-control.is-invalid, .form-select.is-invalid {
+            border-color: var(--danger-red);
+        }
+
+        .field-error {
+            color: var(--danger-red);
+            font-size: 0.8rem;
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .field-error i {
+            font-size: 0.7rem;
+        }
+
+        /* Save Button */
+        .btn-save {
+            background: linear-gradient(105deg, var(--primary-blue) 0%, #3b82f6 100%);
+            border: none;
+            border-radius: 40px;
+            padding: 14px 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: white;
+            transition: all 0.2s ease;
+            box-shadow: 0 8px 15px -5px rgba(37, 99, 235, 0.4);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 20px -5px rgba(37, 99, 235, 0.5);
+        }
+
+        .btn-save:active {
+            transform: translateY(1px);
+        }
+
+        .btn-save i {
+            font-size: 1.1rem;
+        }
+
+        /* Security Section */
+        .security-card {
+            background: white;
+            border-radius: 24px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid var(--border-gray);
+        }
+
+        .security-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--soft-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--primary-blue);
+            font-size: 2rem;
+        }
+
+        .btn-change-password {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 40px;
+            padding: 14px 35px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .btn-change-password:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .main-content {
+                margin-left: 0;
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="{% url 'home' %}" class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>MediCare HMS</span>
+            </a>
+            <p>Healthcare Management System</p>
+        </div>
+
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="{% url 'dashboard' %}" class="nav-link-custom">
+                    <i class="fas fa-chart-pie"></i>
+                    Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'patient_list' %}" class="nav-link-custom">
+                    <i class="fas fa-users"></i>
+                    Patient List
+                </a>
+            </li>
+            <li class="nav-item" style="margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;">
+                <a href="{% url 'settings' %}" class="nav-link-custom active">
+                    <i class="fas fa-user-cog"></i>
+                    Settings
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'logout' %}" class="nav-link-custom">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <!-- Top Navbar -->
+        <div class="top-navbar">
+            <div class="page-title">
+                <h4>
+                    <i class="fas fa-cog"></i>
+                    Account Settings
+                </h4>
+            </div>
+            <div class="user-menu">
+                <div class="user-badge">
+                    <i class="fas fa-user-md"></i>
+                    <span>{{ user.get_full_name|default:user.username }}</span>
+                </div>
+                <a href="{% url 'logout' %}" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </a>
+            </div>
+        </div>
+
+        <!-- MAIN FORM -->
+        <form method="POST" action="">
+            {% csrf_token %}
+            
+            <!-- ===== ACCOUNT SETTINGS CARD ===== -->
+            <div class="settings-card">
+                <div class="card-header-settings">
+                    <i class="fas fa-user-circle"></i>
+                    <div>
+                        <h5>Account Settings</h5>
+                        <p>Update your basic account information</p>
+                    </div>
+                </div>
+                <div class="card-body-settings">
+                    <!-- Username (always available from user) -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-at"></i> Username
+                        </label>
+                        <input type="text" 
+                               name="{{ u_form.username.name }}"
+                               id="{{ u_form.username.id_for_label }}"
+                               class="form-control {% if u_form.username.errors %}is-invalid{% endif %}"
+                               value="{{ u_form.username.value|default:user.username }}"
+                               {% if u_form.username.field.required %}required{% endif %}>
+                        {% if u_form.username.errors %}
+                            <div class="field-error">
+                                <i class="fas fa-exclamation-circle"></i>
+                                {{ u_form.username.errors|striptags }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Email (always available from user) -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-envelope"></i> Email Address
+                        </label>
+                        <input type="email" 
+                               name="{{ u_form.email.name }}"
+                               id="{{ u_form.email.id_for_label }}"
+                               class="form-control {% if u_form.email.errors %}is-invalid{% endif %}"
+                               value="{{ u_form.email.value|default:user.email }}"
+                               {% if u_form.email.field.required %}required{% endif %}>
+                        {% if u_form.email.errors %}
+                            <div class="field-error">
+                                <i class="fas fa-exclamation-circle"></i>
+                                {{ u_form.email.errors|striptags }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- First Name & Last Name Row -->
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-user"></i> First Name
+                                </label>
+                                <input type="text" 
+                                       name="{{ u_form.first_name.name }}"
+                                       id="{{ u_form.first_name.id_for_label }}"
+                                       class="form-control {% if u_form.first_name.errors %}is-invalid{% endif %}"
+                                       value="{{ u_form.first_name.value|default:user.first_name }}">
+                                {% if u_form.first_name.errors %}
+                                    <div class="field-error">
+                                        <i class="fas fa-exclamation-circle"></i>
+                                        {{ u_form.first_name.errors|striptags }}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-user"></i> Last Name
+                                </label>
+                                <input type="text" 
+                                       name="{{ u_form.last_name.name }}"
+                                       id="{{ u_form.last_name.id_for_label }}"
+                                       class="form-control {% if u_form.last_name.errors %}is-invalid{% endif %}"
+                                       value="{{ u_form.last_name.value|default:user.last_name }}">
+                                {% if u_form.last_name.errors %}
+                                    <div class="field-error">
+                                        <i class="fas fa-exclamation-circle"></i>
+                                        {{ u_form.last_name.errors|striptags }}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== MEDICAL SETTINGS CARD ===== -->
+            <div class="settings-card">
+                <div class="card-header-settings">
+                    <i class="fas fa-notes-medical"></i>
+                    <div>
+                        <h5>Medical Profile</h5>
+                        <p>Your health information and contact details</p>
+                    </div>
+                </div>
+                <div class="card-body-settings">
+                    <!-- INCOMPLETE PROFILE ALERT - Shows if patient is None -->
+                    {% if not patient %}
+                        <div class="alert-incomplete">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <div>
+                                <strong>Your medical profile is incomplete</strong>
+                                <p>Please fill out the details below to finish your setup and access all features.</p>
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    <!-- Phone Number - Defensively wrapped -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-phone-alt"></i> Phone Number
+                        </label>
+                        <input type="tel" 
+                               name="{{ p_form.phone_number.name }}"
+                               id="{{ p_form.phone_number.id_for_label }}"
+                               class="form-control {% if p_form.phone_number.errors %}is-invalid{% endif %}"
+                               value="{% if patient %}{{ p_form.phone_number.value|default:patient.phone_number }}{% else %}{{ p_form.phone_number.value|default:'' }}{% endif %}">
+                        {% if p_form.phone_number.errors %}
+                            <div class="field-error">
+                                <i class="fas fa-exclamation-circle"></i>
+                                {{ p_form.phone_number.errors|striptags }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Blood Group - Defensively wrapped -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-tint"></i> Blood Group
+                        </label>
+                        <select name="{{ p_form.blood_group.name }}"
+                                id="{{ p_form.blood_group.id_for_label }}"
+                                class="form-select {% if p_form.blood_group.errors %}is-invalid{% endif %}">
+                            <option value="" {% if not p_form.blood_group.value %}selected{% endif %}>Select blood group</option>
+                            <option value="A+" {% if p_form.blood_group.value == 'A+' %}selected{% endif %}>A+</option>
+                            <option value="A-" {% if p_form.blood_group.value == 'A-' %}selected{% endif %}>A-</option>
+                            <option value="B+" {% if p_form.blood_group.value == 'B+' %}selected{% endif %}>B+</option>
+                            <option value="B-" {% if p_form.blood_group.value == 'B-' %}selected{% endif %}>B-</option>
+                            <option value="AB+" {% if p_form.blood_group.value == 'AB+' %}selected{% endif %}>AB+</option>
+                            <option value="AB-" {% if p_form.blood_group.value == 'AB-' %}selected{% endif %}>AB-</option>
+                            <option value="O+" {% if p_form.blood_group.value == 'O+' %}selected{% endif %}>O+</option>
+                            <option value="O-" {% if p_form.blood_group.value == 'O-' %}selected{% endif %}>O-</option>
+                        </select>
+                        {% if p_form.blood_group.errors %}
+                            <div class="field-error">
+                                <i class="fas fa-exclamation-circle"></i>
+                                {{ p_form.blood_group.errors|striptags }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Address - Defensively wrapped -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-map-marker-alt"></i> Address
+                        </label>
+                        <textarea name="{{ p_form.address.name }}"
+                                  id="{{ p_form.address.id_for_label }}"
+                                  class="form-control {% if p_form.address.errors %}is-invalid{% endif %}"
+                                  rows="3">{% if patient %}{{ p_form.address.value|default:patient.address }}{% else %}{{ p_form.address.value|default:'' }}{% endif %}</textarea>
+                        {% if p_form.address.errors %}
+                            <div class="field-error">
+                                <i class="fas fa-exclamation-circle"></i>
+                                {{ p_form.address.errors|striptags }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Save Button (inside medical card for better UX) -->
+                    <div class="mt-4">
+                        <button type="submit" class="btn-save">
+                            <i class="fas fa-save"></i>
+                            Save Changes
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <!-- SECURITY CARD (Outside main form) -->
+        <div class="security-card">
+            <div class="security-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+            <h5 class="mb-3">Password & Security</h5>
+            <p class="text-muted mb-4">Change your password to keep your account secure</p>
+            <a href="" class="btn-change-password">
+                <i class="fas fa-key"></i>
+                Change Password
+            </a>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center mt-4">
+            <small class="text-secondary">
+                <i class="fas fa-shield-alt me-2"></i>
+                HIPAA Compliant · Secure Access · © 2026 MediCare HMS
+            </small>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Simple tab activation if needed -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if there are form errors and scroll to them
+            
+                setTimeout(function() {
+                    const firstError = document.querySelector('.is-invalid');
+                    if (firstError) {
+                        firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }, 200);
+           
+        });
+    </script>
+</body>
+</html>
